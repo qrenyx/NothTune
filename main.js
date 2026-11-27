@@ -254,24 +254,26 @@ ipcMain.handle('sp-image', async (e, u) => {
 
 
 // ===== Локальные шрифты: при первом запуске с интернетом шрифты сохраняются на компьютер и дальше работают офлайн =====
-const FONT_URL = 'https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap';
+const FONT_REST = '&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap';
+// Handjet с осями: wght (размер точки), ELSH (форма элемента, 8 = круг), ELGR (1 = крупная сетка, 2 = мелкая).
+// Порядок осей в адресе у Google строгий (сначала строчные, потом заглавные), поэтому пробуем оба варианта
+const FONT_URLS = [
+  'https://fonts.googleapis.com/css2?family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16' + FONT_REST,
+  'https://fonts.googleapis.com/css2?family=Handjet:ELGR,ELSH,wght@1..2,0..16,100..900' + FONT_REST
+];
+// Запасной вариант без осей: шрифты работают, но точки будут квадратными
+const FONT_URL_OLD = 'https://fonts.googleapis.com/css2?family=Handjet:wght@100..900' + FONT_REST;
 const fontDir = () => path.join(app.getPath('userData'), 'fonts');
 let fontsCssCache = null;
-async function ensureFonts() {
+async function fetchFontsCss(url, dir, cssName) {
   try {
-    const dir = fontDir();
-    await fs.promises.mkdir(dir, { recursive: true });
-    const cssFile = path.join(dir, 'fonts.css');
-    try {
-      const c = await fs.promises.readFile(cssFile, 'utf8');
-      if (c.includes('@font-face') && !c.includes('fonts.gstatic.com')) return c;
-    } catch {}
-    const r = await fetch(FONT_URL, {
+    const r = await fetch(url, {
       headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' },
       signal: AbortSignal.timeout(10000)
     });
     if (!r.ok) return '';
     let css = await r.text();
+    if (!css.includes('@font-face')) return '';
     const urls = [...new Set([...css.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map((x) => x[1]))];
     for (const u of urls) {
       const name = crypto.createHash('sha1').update(u).digest('hex').slice(0, 16) + '.woff2';
@@ -283,13 +285,87 @@ async function ensureFonts() {
       }
       css = css.split(u).join('aura-font://f/' + name);
     }
-    await fs.promises.writeFile(cssFile, css);
+    await fs.promises.writeFile(path.join(dir, cssName), css);
     return css;
+  } catch { return ''; }
+}
+async function readFontsCss(dir, cssName) {
+  try {
+    const c = await fs.promises.readFile(path.join(dir, cssName), 'utf8');
+    if (c.includes('@font-face') && !c.includes('fonts.gstatic.com')) return c;
+  } catch {}
+  return '';
+}
+async function ensureFonts() {
+  try {
+    const dir = fontDir();
+    await fs.promises.mkdir(dir, { recursive: true });
+    // fonts2.css: шрифты с круглыми точками (старый кэш fonts.css остаётся только как запасной)
+    let css = await readFontsCss(dir, 'fonts2.css');
+    if (css) return css;
+    for (const u of FONT_URLS) {
+      css = await fetchFontsCss(u, dir, 'fonts2.css');
+      if (css) return css;
+    }
+    css = await readFontsCss(dir, 'fonts.css');
+    if (css) return css;
+    return await fetchFontsCss(FONT_URL_OLD, dir, 'fonts.css');
   } catch { return ''; }
 }
 ipcMain.handle('fonts-css', async () => {
   if (!fontsCssCache) fontsCssCache = await ensureFonts();
   return fontsCssCache;
+});
+
+
+// ===== Тексты песен: LRCLIB (без ключа) и файлы .lrc / .txt рядом с треком =====
+const cleanTitle = (s) => String(s || '').replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+(feat|ft)\.?\s.*$/i, '').trim();
+async function lrclibGet(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': 'NothTune/1.4 (personal music player)' }, signal: AbortSignal.timeout(10000) });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const lrcQs = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v !== 0 && v !== undefined && v !== null).map(([k, v]) => [k, String(v)])).toString();
+const lrcText = (j) => (!j || j.instrumental) ? '' : (j.syncedLyrics || j.plainLyrics || '');
+ipcMain.handle('lyrics-lookup', async (e, q) => {
+  try {
+    const artist = String((q && q.artist) || '').trim(), title = String((q && q.title) || '').trim();
+    const album = String((q && q.album) || '').trim(), dur = Math.round(+(q && q.duration) || 0);
+    if (!title) return { ok: false };
+    const base = 'https://lrclib.net/api/';
+    // 1) точное совпадение; 2) название без (feat…); 3) поиск с выбором ближайшей по длительности записи
+    let text = lrcText(await lrclibGet(base + 'get?' + lrcQs({ artist_name: artist, track_name: title, album_name: album, duration: dur })));
+    const clean = cleanTitle(title);
+    if (!text && clean && clean !== title) text = lrcText(await lrclibGet(base + 'get?' + lrcQs({ artist_name: artist, track_name: clean, album_name: album, duration: dur })));
+    if (!text) {
+      const list = (await lrclibGet(base + 'search?' + lrcQs({ artist_name: artist, track_name: clean || title }))) || [];
+      const cand = (Array.isArray(list) ? list : []).filter((x) => !x.instrumental && (x.syncedLyrics || x.plainLyrics));
+      cand.sort((a, b) => {
+        const da = dur ? Math.abs((a.duration || 0) - dur) : 0, db = dur ? Math.abs((b.duration || 0) - dur) : 0;
+        return da - db || (a.syncedLyrics ? 0 : 1) - (b.syncedLyrics ? 0 : 1);
+      });
+      const best = cand[0];
+      if (best && (!dur || Math.abs((best.duration || 0) - dur) <= 5)) text = best.syncedLyrics || best.plainLyrics || '';
+    }
+    return { ok: true, text };
+  } catch { return { ok: false }; }
+});
+ipcMain.handle('read-sidecar', async (e, p) => {
+  if (!allowed(p)) return null;
+  const dir = path.dirname(p), base = path.basename(p, path.extname(p));
+  for (const ext of ['.lrc', '.LRC', '.txt', '.TXT']) {
+    try {
+      const f = path.join(dir, base + ext);
+      const st = await fs.promises.stat(f);
+      if (st.size > 0 && st.size < 300000) {
+        const buf = await fs.promises.readFile(f);
+        try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+        catch { return new TextDecoder('windows-1251').decode(buf); }
+      }
+    } catch {}
+  }
+  return null;
 });
 
 app.whenReady().then(() => {

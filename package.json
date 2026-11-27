@@ -1,7 +1,7 @@
 {
   "name": "nothtune",
-  "version": "1.4.1",
-  "description": "NothTune 1.4.1 — музыкальный плеер",
+  "version": "1.4.2",
+  "description": "NothTune 1.4.2 — музыкальный плеер",
   "main": "main.js",
   "author": "NothTune",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
     "dist:linux": "electron-builder --linux",
-    "test": "node tests/queue.test.js && node tests/glue.test.js"
+    "test": "node tests/queue.test.js && node tests/glue.test.js && node tests/lyrics.test.js"
   },
   "devDependencies": {
     "electron": "^33.2.0",

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="application-name" content="NothTune"><meta name="version" content="1.4.1">
+<meta name="application-name" content="NothTune"><meta name="version" content="1.4.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
@@ -102,6 +102,8 @@ body.dense .trow{height:2.3rem}body.dense .trow img{width:22px;height:22px}
 .eqb u:nth-child(2){animation-delay:.2s!important}.eqb u:nth-child(3){animation-delay:.45s!important}
 @keyframes eq{50%{height:100%}}
 body.noanim *{animation:none!important;transition:none!important}
+/* название трека должно двигаться, даже если анимации интерфейса выключены */
+body.noanim .led b.scroll,body.noanim .fsled b.scroll{animation:tick var(--dur,9s) ease-in-out infinite alternate!important}
 .tt{display:flex;gap:.7rem;align-items:center;min-width:0}
 .tt img{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none}
 .tt>span{min-width:0;display:flex;flex-direction:column}
@@ -178,7 +180,6 @@ input[type=range].rng{-webkit-appearance:none;appearance:none;flex:1;min-width:0
 .seg button{padding:.35rem .85rem;border-radius:999px;color:var(--t3);font:400 .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .seg button:hover{color:var(--t1)}
 .seg button.on{background:var(--t1);color:var(--pn)}
-.seg.wrap{border-radius:1.1rem;justify-content:center}
 .seg.tabs{display:inline-flex;margin:0 0 1rem}
 .swc{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd2);outline:2px solid transparent}
 .swc.on{outline-color:var(--t1);outline-offset:2px}
@@ -498,6 +499,43 @@ body.npcenter .led{text-align:center}
 html.bg .fs .fsart::before{animation-play-state:paused}
 body.noanim .fsart::before{animation:none}
 .shufb[data-smart="1"]{box-shadow:inset 0 -2px 0 var(--accent)}
+
+.lyr{border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lyr[hidden]{display:none}
+.lyrh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lyrh b{color:var(--t3);font:400 .64rem var(--mono);text-transform:uppercase;letter-spacing:.16em}
+.lyrs i{font:400 .62rem var(--mono);color:var(--t4);font-style:normal;text-transform:uppercase;letter-spacing:.08em;margin-right:.4rem}
+.lyra{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.lyrb{position:relative;max-height:260px;overflow-y:auto;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:.45rem}
+.lyrb p{margin:0;line-height:1.5;font-size:.98rem;color:var(--t3);transition:color .25s;overflow-wrap:anywhere}
+.lyrb.plain p{color:var(--t2)}
+.lyrb p[data-t]{cursor:pointer}
+.lyrb p[data-t]:hover{color:var(--t2)}
+.lyrb p.on{color:var(--t1);font-weight:500;box-shadow:inset 2px 0 0 var(--accent);padding-left:.6rem;margin-left:-.6rem}
+.lyrb p.gap{min-height:.5rem;color:var(--t4)}
+.lyrb .lmsg{color:var(--t3);font:400 .74rem var(--mono)}
+/* Текст песни в полноэкранном режиме: левый верхний угол, без рамки, в стиле Nothing (точечный шрифт, красная точка у текущей строки) */
+/* Точечный шрифт: Handjet с круглыми элементами (ось ELSH=8). Размер точки задаёт вес (--dwt), мелкая сетка включается осью ELGR (--delg) */
+.tbt,.ht h1,.empty h2,#t1b,.stc b,.led b,.fsled b,.fslyt p{font-family:var(--dotf);font-weight:var(--dwt,650);font-variation-settings:"ELSH" 8,"ELGR" var(--delg,1);font-synthesis:none}
+.fslyw{--lyp:clamp(20px,3.2vw,56px);--lgw:34px;box-sizing:border-box;position:absolute;z-index:3;left:calc(var(--lyp) - var(--lgw));top:max(24px,env(safe-area-inset-top));width:calc((100vw - min(50vh,64vw))/2 - var(--lyp) - 28px + var(--lgw));padding-left:var(--lgw);min-width:240px;max-width:780px;height:min(58vh,calc(100vh - 230px));overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 70%,transparent 100%)}
+.fslyw.on{opacity:1}
+.fslyt{position:absolute;left:var(--lgw);right:0;top:0;will-change:transform;transition:transform .75s cubic-bezier(.22,.8,.2,1)}
+/* Буквы набраны из круглых точек: жирный шрифт + сетка точек, обрезанная по форме букв */
+.fslyt p{position:relative;margin:0 0 .4em;padding-left:.62em;font-size:calc(clamp(1.8rem,3.6vw,3.8rem)*var(--dk,1));line-height:1.1;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28);letter-spacing:.02em;overflow-wrap:anywhere;opacity:.2;transform:scale(.88);transform-origin:left center;transition:opacity .55s ease,transform .7s cubic-bezier(.22,.8,.2,1)}
+.fslyt p.n2{opacity:.32}
+.fslyt p.n1{opacity:.5}
+.fslyt p.on{opacity:1;transform:scale(1);filter:drop-shadow(0 2px 14px rgba(0,0,0,.3))}
+.fslyt p.gap{letter-spacing:.2em}
+.fslyt p::before{content:"";position:absolute;left:0;top:.46em;width:.22em;height:.22em;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);transform:scale(0);transition:transform .45s cubic-bezier(.22,.8,.2,1)}
+.fslyt p.on::before{transform:scale(1)}
+body.noanim .fslyt,body.noanim .fslyt p,body.noanim .fslyt p::before,body.noanim .fslyw{transition:none}
+@media (prefers-reduced-motion:reduce){.fslyt,.fslyt p,.fslyt p::before,.fslyw{transition:none}}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ .fslyw{width:calc(100vw - 2*var(--lyp) - 64px + var(--lgw));max-width:none;min-width:0;height:24vh}
+ .fslyt p{font-size:calc(clamp(1.5rem,5.4vw,2.5rem)*var(--dk,1))}
+ .fs.hasly .fsmain{padding-top:27vh}
+ .fs.hasly .fscw{width:min(30vh,58vw)}
+}
 </style>
 </head>
 <body>
@@ -549,6 +587,7 @@ body.noanim .fsart::before{animation:none}
      <button class="icb repb" id="rep2" data-r="0" title="Повтор" aria-label="Повтор"></button>
     </div>
    </div>
+   <div class="lyr" id="npl"><div class="lyrh"><b>Текст</b><span class="lyrs" id="lyrs"></span><div class="lyra" id="lyra"></div></div><div class="lyrb" id="lyrb"></div></div>
    <div id="npabout"></div>
   </div>
  </aside>
@@ -572,6 +611,7 @@ body.noanim .fsart::before{animation:none}
 <div class="fs" id="fs" aria-hidden="true">
  <div class="fsbg"><i class="fb b1"></i><i class="fb b2"></i><i class="fb b3"></i><i class="fb b4"></i></div>
  <canvas class="fsviz" id="fsviz"></canvas>
+ <div class="fslyw" id="fslyw" aria-hidden="true"><div class="fslyt" id="fslyt"></div></div>
  <div class="fstop" id="fstop"><button class="fsx" id="fsx" title="Выйти из полноэкранного режима" aria-label="Выйти из полноэкранного режима"><svg viewBox="0 0 6 6" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="1" cy="1" r=".44"/><circle cx="2" cy="2" r=".44"/><circle cx="3" cy="3" r=".44"/><circle cx="4" cy="4" r=".44"/><circle cx="5" cy="5" r=".44"/><circle cx="5" cy="1" r=".44"/><circle cx="4" cy="2" r=".44"/><circle cx="2" cy="4" r=".44"/><circle cx="1" cy="5" r=".44"/></svg></button></div>
  <div class="fsmain">
   <div class="fscw" id="fscw">
@@ -589,8 +629,9 @@ body.noanim .fsart::before{animation:none}
  <div class="fsnext" id="fsnext"><img id="fsni" alt=""><em class="fsnx"><i>Далее</i><em id="fsnt"></em></em></div>
 </div>
 <div id="menu" class="menu"></div><div id="modal" class="modal"></div><div id="toast"></div>
-<input type="file" id="f1" accept="audio/*" multiple hidden>
+<input type="file" id="f1" accept="audio/*,.lrc,.txt" multiple hidden>
 <input type="file" id="f2" webkitdirectory multiple hidden>
+<input type="file" id="f4" accept=".lrc,.txt,text/plain" hidden>
 <input type="file" id="f3" accept="image/*" hidden>
 
 <script>
@@ -631,7 +672,7 @@ const ic=(n,s=20)=>{const f=FILLED.has(n);return `<svg class="ic" width="${s}" h
 const FONTS={system:'"Space Grotesk","Inter",system-ui,sans-serif',round:'"Inter","Segoe UI",system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'"Space Mono","JetBrains Mono",ui-monospace,Consolas,monospace'};
 const BANDS=[['60',60,'lowshelf'],['230',230,'peaking'],['910',910,'peaking'],['3.6k',3600,'peaking'],['14k',14000,'highshelf']];
 const PRESETS={'Ровный':[0,0,0,0,0],'Басы':[8,5,0,-1,0],'Вокал':[-2,0,4,3,-1],'Яркий':[0,0,1,5,8],'Рок':[5,3,-2,3,5]};
-const DEF={theme:'dark',accent:'#d71921',radius:14,scale:100,sideW:240,cardSize:170,dense:false,font:'system',listCovers:true,viz:true,glow:true,anim:true,flow:true,npDots:false,npSpin:true,shuffleType:'smart',recentLimit:100,fsViz:true,dotSize:100,npAlign:'left',fsBg:'cover',fsCover:'square',fsNext:true,glowCover:false,bg2:'',artPhotos:false,bgPause:true,autoScan:true,musicDir:'',npOpen:false,npAuto:true,lang:/^ru/i.test(navigator.language||'ru')?'ru':'en',eq:[0,0,0,0,0],eqOn:true,vol:80};
+const DEF={theme:'dark',accent:'#d71921',radius:14,scale:100,sideW:240,cardSize:170,dense:false,font:'serif',listCovers:true,viz:true,glow:true,anim:true,flow:true,npDots:false,npSpin:true,shuffleType:'smart',recentLimit:100,lyShow:true,lyAuto:true,fsLyrics:true,fsViz:true,dotSize:100,dotGrid:100,dotFine:false,npAlign:'left',fsBg:'cover',fsCover:'square',fsNext:true,glowCover:false,bg2:'',artPhotos:false,bgPause:true,autoScan:true,musicDir:'',npOpen:false,npAuto:true,lang:/^ru/i.test(navigator.language||'ru')?'ru':'en',eq:[0,0,0,0,0],eqOn:true,vol:80};
 let S={...DEF,eq:[0,0,0,0,0]};try{Object.assign(S,JSON.parse(localStorage.getItem('aura.s2')||'{}'))}catch(e){}
 if(['#1fa6e8','#8f6bff'].includes(S.accent))S.accent='#d71921';if(S.radius===10)S.radius=14;
 if(!Array.isArray(S.eq)||S.eq.length!==5)S.eq=[0,0,0,0,0];if(S.eqOn===undefined)S.eqOn=true;
@@ -933,7 +974,52 @@ function restoreQ(){
   if(t){cur=t;audio.src=t.url;updateNow()}
  }catch(e){}
 }
-const APP_VER='1.4.1';
+/* LYRICS-CORE:BEGIN */
+/*
+  Разбор текстов песен: LRC с таймкодами ([мм:сс.xx], несколько меток на строку, [offset:], «улучшенный» LRC)
+  и обычный текст. Чистая логика без DOM — её же запускают автотесты.
+*/
+function parseLyrics(text){
+ text=String(text==null?'':text).replace(/\r\n?/g,'\n').replace(/^\uFEFF/,'');
+ const ts=/\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
+ const metaRe=/^\s*\[(?:ar|ti|al|by|au|length|re|ve|la|#)\s*:[^\]]*\]\s*$/i;
+ const offRe=/^\s*\[offset\s*:\s*([+-]?\d+)\s*\]\s*$/i;
+ let offset=0,timed=0;const rows=[];
+ for(const raw of text.split('\n')){
+  if(metaRe.test(raw))continue;
+  const om=raw.match(offRe);if(om){offset=parseInt(om[1],10)/1000;continue}
+  const stamps=[];let m;ts.lastIndex=0;
+  while((m=ts.exec(raw))!==null){
+   const frac=m[3]?parseInt(m[3],10)/Math.pow(10,m[3].length):0;
+   stamps.push(parseInt(m[1],10)*60+parseInt(m[2],10)+frac);
+  }
+  const body=raw.replace(ts,'').replace(/<\d+:\d+(?:[.:]\d+)?>/g,'').trim();
+  rows.push({stamps,body});
+  if(stamps.length)timed++;
+ }
+ if(timed>=2){
+  const lines=[];
+  for(const r of rows)for(const t of r.stamps)lines.push({t:Math.max(0,t-offset),text:r.body});
+  lines.sort((a,b)=>a.t-b.t);
+  return{synced:true,lines};
+ }
+ const lines=[];let blank=0;
+ for(const r of rows){
+  if(!r.body){blank++;continue}
+  if(blank&&lines.length)lines.push({t:null,text:''});
+  blank=0;lines.push({t:null,text:r.body});
+ }
+ return{synced:false,lines};
+}
+// индекс активной строки для позиции pos (секунды); -1 — ещё до первой строки
+function lyricIndexAt(lines,pos){
+ let lo=0,hi=lines.length-1,ans=-1;
+ const p=pos+0.12;
+ while(lo<=hi){const mid=(lo+hi)>>1;if(lines[mid].t<=p){ans=mid;lo=mid+1}else hi=mid-1}
+ return ans;
+}
+/* LYRICS-CORE:END */
+const APP_VER='1.4.2';
 let srcMode='local';
 const isPlaying=()=>srcMode==='spotify'?!!(spState&&spState.playing):!audio.paused;
 let spState=null;
@@ -1010,6 +1096,11 @@ function apic(d,v2){
  if(enc===1||enc===2){while(p<d.length-1&&!(d[p]===0&&d[p+1]===0))p+=2;p+=2}else{while(p<d.length&&d[p]!==0)p++;p++}
  return blobOf(d.subarray(p));
 }
+function uslt(d){
+ const enc=d[0];let p=4;
+ if(enc===1||enc===2){while(p<d.length-1&&!(d[p]===0&&d[p+1]===0))p+=2;p+=2}else{while(p<d.length&&d[p]!==0)p++;p+=1}
+ return dec(d.subarray(p),enc).replace(/\0+$/,'').trim();
+}
 function id3(b){
  const v=b[3],r={};let p=10;
  if(b[5]&0x40)p+=v===4?ss(b,10):u32(b,10)+4;
@@ -1019,7 +1110,7 @@ function id3(b){
   const id=s4(b,p,v===2?3:4);if(!id.trim()||id.charCodeAt(0)===0)break;
   const sz=v===2?((b[p+3]<<16)|(b[p+4]<<8)|b[p+5]):(v===4?ss(b,p+4):u32(b,p+4));
   const d=b.subarray(p+hd,p+hd+sz);
-  if(M[id])r[M[id]]=txt(d);else if(id==='APIC'||id==='PIC')r.cover=apic(d,v===2);
+  if(M[id])r[M[id]]=txt(d);else if(id==='APIC'||id==='PIC')r.cover=apic(d,v===2);else if(id==='USLT'||id==='ULT')r.lyrics=uslt(d);
   p+=hd+sz;
  }
  r.no=parseInt(r.no)||0;return r;
@@ -1030,7 +1121,7 @@ function flac(b){
   const h=b[p],type=h&127,len=(b[p+1]<<16)|(b[p+2]<<8)|b[p+3];p+=4;
   if(type===4){
    let q=p+4+l32(b,p);const n=l32(b,q);q+=4;
-   for(let i=0;i<n&&q<p+len;i++){const l=l32(b,q);q+=4;const s=new TextDecoder().decode(b.subarray(q,q+l));q+=l;const k=s.indexOf('=');if(k>0){const key=s.slice(0,k).toUpperCase(),val=s.slice(k+1);if(key==='TITLE')r.title=val;else if(key==='ARTIST')r.artist=val;else if(key==='ALBUM')r.album=val;else if(key==='TRACKNUMBER')r.no=parseInt(val)||0}}
+   for(let i=0;i<n&&q<p+len;i++){const l=l32(b,q);q+=4;const s=new TextDecoder().decode(b.subarray(q,q+l));q+=l;const k=s.indexOf('=');if(k>0){const key=s.slice(0,k).toUpperCase(),val=s.slice(k+1);if(key==='TITLE')r.title=val;else if(key==='ARTIST')r.artist=val;else if(key==='ALBUM')r.album=val;else if(key==='TRACKNUMBER')r.no=parseInt(val)||0;else if(key==='LYRICS'||key==='UNSYNCEDLYRICS'||key==='SYNCEDLYRICS')r.lyrics=val}}
   }else if(type===6){
    let q=p+4;q+=4+u32(b,q);q+=4+u32(b,q);q+=16;const dl=u32(b,q);q+=4;r.cover=blobOf(b.subarray(q,q+dl));
   }
@@ -1060,7 +1151,7 @@ const fileLike=(path,size)=>({size,slice:(a,b)=>({arrayBuffer:async()=>{const u=
 
 /* ---------- хранилище (IndexedDB) ---------- */
 let db=null;
-const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('aura',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks',{keyPath:'id'});if(!d.objectStoreNames.contains('img'))d.createObjectStore('img',{keyPath:'key'})};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('aura',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks',{keyPath:'id'});if(!d.objectStoreNames.contains('img'))d.createObjectStore('img',{keyPath:'key'});if(!d.objectStoreNames.contains('lyr'))d.createObjectStore('lyr',{keyPath:'id'})};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
 const dbAll=()=>new Promise(res=>{if(!db)return res([]);try{const r=db.transaction('tracks').objectStore('tracks').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>res([])}catch(e){res([])}});
 const dbOp=(op,a)=>{if(db)try{const s=db.transaction('tracks','readwrite').objectStore('tracks');s[op](a)}catch(e){}};
 const imgPut=(k,d)=>{IMG[k]=d;if(db)try{db.transaction('img','readwrite').objectStore('img').put({key:k,data:d})}catch(e){}};
@@ -1074,8 +1165,9 @@ function addRec(rec){
 const sortLib=()=>tracks.sort((a,b)=>a.artist.localeCompare(b.artist,'ru')||a.album.localeCompare(b.album,'ru')||a.no-b.no||a.title.localeCompare(b.title,'ru'));
 
 async function addFiles(fl,into){
+ const lf=[...fl].filter(f=>/\.(lrc|txt)$/i.test(f.name)&&!f.type.startsWith('audio/'));
  const arr=[...fl].filter(f=>f.type.startsWith('audio/')||/\.(mp3|wav|ogg|oga|flac|m4a|aac|opus|weba)$/i.test(f.name));
- if(!arr.length){toast('Аудиофайлы не найдены');return}
+ if(!arr.length){if(lf.length){const k=await attachLyricFiles(lf);toast(k?'Тексты добавлены: '+k:'Для этих файлов нет совпадающих треков');return}toast('Аудиофайлы не найдены');return}
  let n=0;toast('Добавляю музыку…');
  for(const f of arr){
   const sig=f.name+'|'+f.size;const dup=tracks.find(t=>t.sig===sig);if(dup){if(into!==undefined&&dup.artist!==into){dup.artist=into;persist(dup);n++}continue}
@@ -1084,14 +1176,14 @@ async function addFiles(fl,into){
   addRec(rec);dbOp('put',rec);n++;
   if(n%10===0){sortLib();render(true)}
  }
- sortLib();render(true);toast(n?'Добавлено: '+plural(n)+(into!==undefined?' → папка «'+(into||'Неизвестный исполнитель')+'»':''):'Эти файлы уже есть в библиотеке');if(S.artPhotos)autoPhotos();
+ sortLib();render(true);toast(n?'Добавлено: '+plural(n)+(into!==undefined?' → папка «'+(into||'Неизвестный исполнитель')+'»':''):'Эти файлы уже есть в библиотеке');if(lf.length)attachLyricFiles(lf);if(S.artPhotos)autoPhotos();
 }
 function removeTrack(id,quiet){
  const t=byId.get(id);if(!t)return;
  sel.delete(id);const wasCur=cur&&cur.id===id;
  tracks.splice(tracks.indexOf(t),1);byId.delete(id);dbOp('delete',id);
  PL.forEach(p=>p.ids=p.ids.filter(x=>x!==id));saveP();
- Q.purge(id);
+ lyrDel(id);Q.purge(id);
  if(wasCur){audio.pause();audio.removeAttribute('src');cur=null;qModes();const nr=Q.next({manual:true});if(nr&&nr.id!=null)playId(nr.id);else updateNow()}
  URL.revokeObjectURL(t.url);if(t.coverUrl)URL.revokeObjectURL(t.coverUrl);
  if(!quiet){render(true);renderPls()}
@@ -1099,12 +1191,17 @@ function removeTrack(id,quiet){
 
 /* ---------- настройки ---------- */
 const hexL=h=>{const n=parseInt(h.slice(1),16),f=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
+function dotVars(){
+ const st=document.documentElement.style;
+ st.setProperty('--dwt',Math.round(Math.min(900,Math.max(300,6.5*(+S.dotGrid||100)))));
+ st.setProperty('--delg',S.dotFine?2:1);
+}
 const isDark=()=>S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
 function applyS(){
  const r=document.documentElement,st=r.style;
  if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme);
  st.setProperty('--accent',S.accent);st.setProperty('--on-accent',hexL(S.accent)>.4?'#101014':'#fff');
- st.setProperty('--r',S.radius+'px');st.setProperty('--dk',(+S.dotSize||100)/100);Q.setSmart(S.shuffleType!=='regular');Q.setRecentLimit(S.recentLimit==null?100:+S.recentLimit);syncMode();st.fontSize=(16*S.scale/100)+'px';
+ st.setProperty('--r',S.radius+'px');st.setProperty('--dk',(+S.dotSize||100)/100);dotVars();if(typeof fitLed==='function'){requestAnimationFrame(()=>{if(npOpen())fitLed();if(fsOpen())fitFs()})}Q.setSmart(S.shuffleType!=='regular');if(typeof lyrRender==='function')lyrRender();Q.setRecentLimit(S.recentLimit==null?100:+S.recentLimit);syncMode();st.fontSize=(16*S.scale/100)+'px';
  st.setProperty('--font',FONTS[S.font]||FONTS.system);st.setProperty('--card',S.cardSize+'px');st.setProperty('--sw',S.sideW+'px');
  if(S.glowCover&&cur)glowFrom(cov(cur));else st.setProperty('--glow',S.accent);
  if(S.bg2){st.setProperty('--glow2',S.bg2);st.setProperty('--glow3','color-mix(in srgb,var(--glow) 50%,'+S.bg2+')')}else{st.removeProperty('--glow2');st.removeProperty('--glow3')}
@@ -1190,7 +1287,7 @@ audio.addEventListener('loadedmetadata',()=>{$('#t2').textContent=$('#t2b').text
 audio.addEventListener('timeupdate',()=>{
  {const ct=audio.currentTime;if(cur&&!audio.paused&&lastCt!==null){const dt=ct-lastCt;if(dt>0&&dt<2.5)addListen(cur,dt)}lastCt=ct}
  $('#t1').textContent=$('#t1b').textContent=fmt(audio.currentTime);
- updRing(audio.duration?audio.currentTime/audio.duration:0);if(fsOpen())fsNextUpdate();
+ updRing(audio.duration?audio.currentTime/audio.duration:0);if(fsOpen())fsNextUpdate();lyrTick(audio.currentTime);
  if(!seeking&&audio.duration){for(const id of ['#seek','#seek2']){const s=$(id);s.value=audio.currentTime/audio.duration*1000;fill(s)}}
 });
 audio.addEventListener('ended',()=>{if(!cur||cur.sp||srcMode==='spotify'||!audio.ended)return;qModes();const r=Q.ended(cur.id);if(r)handleQ(r)});
@@ -1204,7 +1301,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function modal(o){
  return new Promise(res=>{
   const m=$('#modal');
-  m.innerHTML=`<form class="dlg"><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.input!==undefined?`<input id="mi" value="${esc(o.input)}" maxlength="40" aria-label="Название">`:''}${o.area!==undefined?`<textarea id="mi" rows="7" maxlength="2000" aria-label="Описание">${esc(o.area)}</textarea>`:''}<div class="dact"><button type="button" class="btn" data-x>Отмена</button><button class="btn pri${o.danger?' dng':''}">${o.ok||'Готово'}</button></div></form>`;
+  m.innerHTML=`<form class="dlg"><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.input!==undefined?`<input id="mi" value="${esc(o.input)}" maxlength="40" aria-label="Название">`:''}${o.area!==undefined?`<textarea id="mi" rows="${o.rows||7}" maxlength="20000" aria-label="Описание">${esc(o.area)}</textarea>`:''}<div class="dact"><button type="button" class="btn" data-x>Отмена</button><button class="btn pri${o.danger?' dng':''}">${o.ok||'Готово'}</button></div></form>`;
   m.classList.add('show');
   const close=v=>{m.classList.remove('show');m.innerHTML='';res(v)};
   m.firstChild.onsubmit=e=>{e.preventDefault();close(o.area!==undefined?$('#mi').value.trim():o.input!==undefined?($('#mi').value.trim()||null):true)};
@@ -1275,8 +1372,9 @@ function drawDots(){
 function fitLed(){
  const b=$('#npt'),w=$('#ledw');b.classList.remove('scroll');b.style.removeProperty('--sx');
  requestAnimationFrame(()=>{const cs=getComputedStyle(w),inner=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),over=b.scrollWidth-inner;
-  if(over>4){b.style.setProperty('--sx',(-over)+'px');b.style.setProperty('--dur',Math.max(6,over/20)+'s');b.classList.add('scroll')}});
+  if(over>4){b.style.setProperty('--sx',(-over)+'px');b.style.setProperty('--dur',Math.max(5,over/38)+'s');b.classList.add('scroll')}});
 }
+if(window.ResizeObserver){let roT=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(roT);roT=requestAnimationFrame(()=>{if(npOpen())fitLed();if(fsOpen())fitFs()})});ro.observe($('#ledw'));ro.observe($('#fsled'))}
 function renderNp(){
  if(!npOpen())return;
  const t=cur;
@@ -1286,7 +1384,7 @@ function renderNp(){
  if(t){const ar=artistsT(t);a.innerHTML=(ar.length?ar:['']).map(x=>`<button class="npl" data-go="folder" data-key="${esc(x.toLowerCase())}">${esc(x||'Неизвестный исполнитель')}</button>`).join('<i class="sepd"></i>')}
  $('#npal').textContent=t?dAl(t):'Выберите трек, чтобы увидеть обложку и информацию об исполнителе';
  const ab=$('#npabout');ab.innerHTML=t?aboutHTML(t):'';applyBn(ab);
- ringLit=-2;updRing(curFrac());fitLed();
+ ringLit=-2;updRing(curFrac());fitLed();lyrRender();if(cur)lyrEnsure(cur);
 }
 const npOpen=()=>$('#app').classList.contains('np');
 function toggleNp(open){
@@ -1433,7 +1531,7 @@ setInterval(()=>{
  const now=Date.now(),dur=cur.dur||0,pos=spPos();
  if(spState.playing){if(spLastTick){const d=(now-spLastTick)/1000;if(d>0&&d<1)addListen(cur,d)}spLastTick=now}else spLastTick=0;
  if(!seeking){$('#t1').textContent=$('#t1b').textContent=fmt(pos);for(const id of ['#seek','#seek2']){const e=$(id);e.value=dur?pos/dur*1000:0;fill(e)}}
- $('#t2').textContent=$('#t2b').textContent=fmt(dur);updRing(dur?pos/dur:0);if(fsOpen())fsNextUpdate();
+ $('#t2').textContent=$('#t2b').textContent=fmt(dur);updRing(dur?pos/dur:0);if(fsOpen())fsNextUpdate();lyrTick(pos);
 },250);
 async function spToggle(){
  if(!spState){return}
@@ -1668,7 +1766,7 @@ function themePalette(){
 function fitFs(){
  const b=$('#fst'),w=$('#fsled');b.classList.remove('scroll');b.style.removeProperty('--sx');
  requestAnimationFrame(()=>{const cs=getComputedStyle(w),inner=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),over=b.scrollWidth-inner;
-  if(over>4){b.style.setProperty('--sx',(-over)+'px');b.style.setProperty('--dur',Math.max(8,over/30)+'s');b.classList.add('scroll')}});
+  if(over>4){b.style.setProperty('--sx',(-over)+'px');b.style.setProperty('--dur',Math.max(5,over/38)+'s');b.classList.add('scroll')}});
 }
 function fsNextUpdate(){
  const f=$('#fs');if(!f.classList.contains('show'))return;
@@ -1691,7 +1789,7 @@ async function renderFs(){
  if(S.fsBg==='cover'&&t){const cp=await coverPalette(src);if(tok!==fsTok)return;pal=cp?padCover(cp.cols,cp.avg):themePalette()}
  else pal=themePalette();
  pal.forEach((c,i)=>f.style.setProperty('--c'+(i+1),c));
- fitFs();fsNextUpdate();
+ fitFs();fsNextUpdate();if(cur&&S.fsLyrics!==false)lyrEnsure(cur);lyrFsLine();
 }
 let fsNative=false;
 async function openFs(){
@@ -1722,30 +1820,165 @@ $('#fs').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.targe
 
 /* ---------- визуализатор полноэкранного режима ---------- */
 const fsv=$('#fsviz'),fsg=fsv.getContext('2d');let fsRun=false,fsvIdle=false;
-function fsVizLoop(){
+let fsH=[],fsV=[],fsLast=0;
+function fsVizLoop(now){
  if(!fsOpen()||!S.fsViz){fsRun=false;return}
  requestAnimationFrame(fsVizLoop);
  if(bg)return;
+ const dt=Math.min(3,Math.max(.2,(now-fsLast)/16.7||1));fsLast=now;
  const playing=srcMode!=='spotify'&&!audio.paused&&!!analyser;
  if(!playing&&fsvIdle)return;
- fsvIdle=!playing;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(fsv.clientWidth*dpr),H=Math.round(fsv.clientHeight*dpr);
  if(!W||!H)return;
  if(fsv.width!==W||fsv.height!==H){fsv.width=W;fsv.height=H}
  fsg.clearRect(0,0,W,H);
  const pitch=Math.round(14*dpr),cols=Math.floor(W/pitch),rows=Math.max(3,Math.floor(H/pitch)),r=pitch*.22,ox=(W-cols*pitch)/2;
+ if(fsH.length!==cols){fsH=new Array(cols).fill(0);fsV=new Array(cols).fill(0)}
  let d=null;if(playing){d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d)}
+ let moving=false;
  for(let i=0;i<cols;i++){
-  let lit=0;
-  if(d){const pos=Math.pow(i/cols,1.25)*(d.length*.42),a=Math.floor(pos),b=Math.min(d.length-1,a+1),f=pos-a,v=(d[a]*(1-f)+d[b]*f)/255;lit=Math.min(rows,Math.round(Math.pow(v,1.15)*rows*1.15))}
-  for(let j=0;j<rows;j++){
-   if(j>=lit)break;
+  let target=0;
+  if(d){const pos=Math.pow(i/cols,1.25)*(d.length*.42),a=Math.floor(pos),b=Math.min(d.length-1,a+1),f=pos-a,v=(d[a]*(1-f)+d[b]*f)/255;target=Math.min(rows,Math.pow(v,1.15)*rows*1.15)}
+  let h=fsH[i],vel=fsV[i];
+  if(target>=h){h+=(target-h)*(1-Math.pow(.55,dt));vel=0}      /* плавный подъём */
+  else{vel+=.022*dt;h=Math.max(target,h-vel*dt)}                  /* падение с ускорением */
+  if(h<.01&&target===0)h=0;
+  fsH[i]=h;fsV[i]=vel;if(h>0)moving=true;
+  const full=Math.floor(h),part=h-full;
+  for(let j=0;j<full;j++){
    fsg.fillStyle='rgba(255,255,255,.96)';
    fsg.beginPath();fsg.arc(ox+i*pitch+pitch/2,H-(j*pitch+pitch/2),r*1.2,0,6.3);fsg.fill();
   }
+  if(part>.03&&full<rows){
+   fsg.fillStyle='rgba(255,255,255,'+(.96*part).toFixed(3)+')';
+   fsg.beginPath();fsg.arc(ox+i*pitch+pitch/2,H-(full*pitch+pitch/2),r*1.2*(.55+.45*part),0,6.3);fsg.fill();
+  }
  }
+ fsvIdle=!playing&&!moving;
 }
 function fsVizStart(){if(!fsRun&&S.fsViz&&fsOpen()){fsRun=true;fsvIdle=false;requestAnimationFrame(fsVizLoop)}}
+
+/* ---------- тексты песен ---------- */
+const LYR={};
+let lyr={id:null,status:'idle',data:null,idx:-1,src:''},lyrTok=0,lyrManual=0;
+const hasLyrOnline=()=>!!(window.aura&&window.aura.lyricsLookup);
+const lyrPos=()=>srcMode==='spotify'?spPos():audio.currentTime;
+function lyrPut(rec){LYR[rec.id]=rec;if(db)try{db.transaction('lyr','readwrite').objectStore('lyr').put(rec)}catch(e){}}
+function lyrDel(id){delete LYR[id];if(db)try{db.transaction('lyr','readwrite').objectStore('lyr').delete(id)}catch(e){}}
+const lyrAll=()=>new Promise(res=>{if(!db)return res([]);try{const r=db.transaction('lyr').objectStore('lyr').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>res([])}catch(e){res([])}});
+async function readTextFile(f){const buf=await f.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){try{return new TextDecoder('windows-1251').decode(buf)}catch(e2){return ''}}}
+async function lyrFromTags(t){
+ try{
+  if(t.file){const tg=await readTags(t.file);return tg.lyrics||''}
+  if(t.path&&window.aura&&window.aura.readBytes){const tg=await readTags(fileLike(t.path,5e8));return tg.lyrics||''}
+ }catch(e){}
+ return '';
+}
+async function lyrOnline(t){
+ try{const r=await window.aura.lyricsLookup({artist:artistsT(t)[0]||'',title:t.title,album:t.album||'',duration:Math.round(t.dur||0)});return r&&r.ok&&r.text?r.text:''}catch(e){return ''}
+}
+async function lyrEnsure(t,force){
+ if(!t)return;
+ if(!force&&lyr.id===t.id&&lyr.status!=='idle')return;
+ const tok=++lyrTok;lyr={id:t.id,status:'loading',data:null,idx:-1,src:''};lyrRender();
+ let rec=LYR[t.id];
+ if(force){
+  if(!hasLyrOnline())toast('Поиск текстов работает в десктопном приложении');
+  else{const txt=await lyrOnline(t);if(tok!==lyrTok)return;if(txt){rec={id:t.id,text:txt,src:'lrclib',ts:Date.now()};lyrPut(rec)}else toast('Текст не найден')}
+ }else if(!rec||(!rec.text&&Date.now()-rec.ts>14*864e5)){
+  let txt=await lyrFromTags(t),src='tag';if(tok!==lyrTok)return;
+  if(!txt&&t.path&&window.aura&&window.aura.readSidecar){txt=(await window.aura.readSidecar(t.path))||'';src='file';if(tok!==lyrTok)return}
+  if(!txt&&S.lyAuto!==false&&hasLyrOnline()){txt=await lyrOnline(t);src='lrclib';if(tok!==lyrTok)return}
+  rec={id:t.id,text:txt||'',src:txt?src:'none',ts:Date.now()};lyrPut(rec);
+ }
+ const data=rec&&rec.text?parseLyrics(rec.text):null;
+ lyr={id:t.id,status:data&&data.lines.length?'ok':'none',data,idx:-1,src:rec?rec.src:''};
+ lyrRender();lyrTick(lyrPos());
+}
+async function attachLyricFiles(files){
+ let n=0;
+ for(const f of files){
+  const base=f.name.replace(/\.[^.]+$/,'').toLowerCase();
+  const t=tracks.find(x=>{const nm=x.path?x.path.split(/[\\/]/).pop():(x.sig||'').split('|')[0];return nm.replace(/\.[^.]+$/,'').toLowerCase()===base});
+  if(!t)continue;
+  const txt=await readTextFile(f);if(!txt.trim())continue;
+  lyrPut({id:t.id,text:txt,src:'file',ts:Date.now()});n++;
+  if(cur&&cur.id===t.id){lyr.id=null;lyrEnsure(cur)}
+ }
+ return n;
+}
+function lyrRender(){
+ const box=$('#npl');if(!box)return;
+ box.hidden=S.lyShow===false;
+ const t=cur,b=$('#lyrb'),acts=$('#lyra'),st=$('#lyrs');
+ if(!t){b.innerHTML='';acts.innerHTML='';st.innerHTML='';lyrFsLine();return}
+ const has=lyr.status==='ok'&&lyr.id===t.id,rec=LYR[t.id];
+ const names={tag:'Из тегов файла',file:'Файл рядом',lrclib:'LRCLIB',manual:'Вручную'};
+ st.innerHTML=has?`<i>${lyr.data.synced?'LRC':'TXT'}</i><i>${names[lyr.src]||''}</i>`:'';
+ b.classList.toggle('plain',has&&!lyr.data.synced);
+ if(lyr.status==='loading')b.innerHTML='<p class="lmsg">Ищу текст…</p>';
+ else if(!has)b.innerHTML='<p class="lmsg">Текста для этого трека пока нет</p>';
+ else b.innerHTML=lyr.data.lines.map((l,i)=>`<p data-i="${i}"${l.t!==null?` data-t="${l.t}"`:''}${l.text===''?' class="gap"':''}>${l.text===''?(lyr.data.synced?'···':''):esc(l.text)}</p>`).join('');
+ acts.innerHTML=`<button class="chip" data-ly="find">Найти</button><button class="chip" data-ly="edit">Править</button><button class="chip" data-ly="file">Из файла</button>${(has||(rec&&rec.text))?'<button class="chip" data-ly="clear">Удалить</button>':''}`;
+ lyrFsLine();
+}
+function lyrTick(pos){
+ if(lyr.status!=='ok'||!lyr.data.synced||!cur||lyr.id!==cur.id)return;
+ const i=lyricIndexAt(lyr.data.lines,pos);
+ if(i===lyr.idx)return;
+ lyr.idx=i;
+ const b=$('#lyrb');
+ if(b&&!$('#npl').hidden){
+  const old=b.querySelector('p.on');if(old)old.classList.remove('on');
+  if(i>=0){const el=b.querySelector('p[data-i="'+i+'"]');if(el){el.classList.add('on');if(Date.now()>lyrManual)b.scrollTo({top:Math.max(0,el.offsetTop-b.clientHeight/2+el.offsetHeight/2),behavior:'smooth'})}}
+ }
+ lyrFsLine();
+}
+let fsLyData=null;
+function lyrFsLine(){
+ const w=$('#fslyw'),tr=$('#fslyt');if(!w||!tr)return;
+ const ok=S.fsLyrics!==false&&fsOpen()&&lyr.status==='ok'&&lyr.data&&lyr.data.synced&&cur&&lyr.id===cur.id;
+ w.classList.toggle('on',!!ok);$('#fs').classList.toggle('hasly',!!ok);
+ if(!ok){if(fsLyData){tr.innerHTML='';fsLyData=null}return}
+ let snap=false;
+ if(fsLyData!==lyr.data){
+  fsLyData=lyr.data;snap=true;
+  tr.innerHTML=lyr.data.lines.map((l,i)=>`<p data-i="${i}"${l.text===''?' class="gap"':''}>${l.text===''?'···':esc(l.text)}</p>`).join('');
+ }
+ const ps=tr.children,idx=lyr.idx;
+ for(let i=0;i<ps.length;i++){
+  const d=Math.abs(i-idx),gap=lyr.data.lines[i].text==='';
+  const c=(i===idx?'on':d===1?'n1':d===2?'n2':'');
+  const cls=(gap?'gap ':'')+c;
+  if(ps[i].className!==cls)ps[i].className=cls;
+ }
+ const a=idx>=0?ps[idx]:null,y=a?Math.max(0,a.offsetTop-w.clientHeight*.2):0;
+ if(snap)tr.style.transition='none';
+ tr.style.transform='translateY('+(-y)+'px)';
+ if(snap){void tr.offsetHeight;tr.style.transition=''}
+}
+window.addEventListener('resize',()=>{if(fsOpen())lyrFsLine()});
+$('#lyrb').addEventListener('click',e=>{
+ const p=e.target.closest('p[data-t]');if(!p||lyr.status!=='ok')return;
+ const t=parseFloat(p.dataset.t);if(!isFinite(t))return;
+ if(srcMode==='spotify')spSeek(t*1000);else audio.currentTime=t;
+});
+['wheel','touchmove'].forEach(ev=>$('#lyrb').addEventListener(ev,()=>{lyrManual=Date.now()+4000},{passive:true}));
+$('#lyra').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ly]');if(!b||!cur)return;
+ const a=b.dataset.ly,t=cur;
+ if(a==='find')lyrEnsure(t,true);
+ else if(a==='edit'){
+  const rec=LYR[t.id],v=await modal({title:'Текст песни',text:'Можно вставить обычный текст или текст с таймкодами [мм:сс.xx] (формат LRC).',area:(rec&&rec.text)||'',rows:14,ok:'Сохранить'});
+  if(v!==null){lyrPut({id:t.id,text:v,src:v?'manual':'none',ts:Date.now()});lyr.id=null;lyrEnsure(t)}
+ }
+ else if(a==='file')$('#f4').click();
+ else if(a==='clear'){lyrPut({id:t.id,text:'',src:'none',ts:Date.now()});lyr.id=null;lyrEnsure(t)}
+});
+$('#f4').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
+ const txt=await readTextFile(f);lyrPut({id:cur.id,text:txt,src:'manual',ts:Date.now()});lyr.id=null;lyrEnsure(cur);
+};
 
 /* ---------- очередь треков ---------- */
 let spQ2=null;
@@ -1841,19 +2074,6 @@ function hero(o){
 const emptyHTML=()=>`<div class="empty"><div class="ebig">${ic('note',48)}</div><h2>Здесь пока тихо</h2><p>Добавьте музыку с компьютера. Файлы сохранятся в браузере, и библиотека будет ждать вас при следующем запуске.</p><div class="acts c"><button class="btn pri" data-m="files">Добавить файлы</button><button class="btn" data-m="folder">Добавить папку</button></div><p>или перетащите аудиофайлы в окно</p></div>`;
 const cardsHTML=(gs,kind,round)=>`<div class="grid">${gs.map(g=>`<button class="card${round?' round':''}" data-go="${kind}" data-key="${esc(g.key)}"><img src="${cov(g.cover)}" alt="" loading="lazy"><b>${esc(g.name)}</b><small>${round?plural(g.tracks.length):esc(g.artist)}</small></button>`).join('')}</div>`;
 
-let segRO=null,segTargets=[];
-function markSeg(s){
- const bs=[...s.children].filter(b=>b.tagName==='BUTTON');if(!bs.length)return;
- const top=bs[0].getBoundingClientRect().top;
- s.classList.toggle('wrap',bs.some(b=>Math.abs(b.getBoundingClientRect().top-top)>1));
-}
-function syncSegs(root){
- if(!segRO)segRO=new ResizeObserver(es=>es.forEach(e=>markSeg(e.target)));
- segTargets.forEach(s=>segRO.unobserve(s));
- segTargets=[...root.querySelectorAll('.seg')];
- segTargets.forEach(s=>{markSeg(s);segRO.observe(s)});
-}
-
 function render(keep){
  const el=$('#view'),sc=el.scrollTop;let h='';
  if(q&&view.t!=='settings'&&!/^sp/.test(view.t)){
@@ -1894,7 +2114,6 @@ function render(keep){
   }else if(v.t==='spotify'){h=spHTML()}else if(v.t==='sppl'||v.t==='spal'){h=spDetailHTML(v.t==='sppl'?'pl':'al',v.key)}else if(v.t==='stats'){shown=[];h=statsHTML()}else if(v.t==='settings')h=settingsHTML();
  }
  el.innerHTML=h;el.scrollTop=keep?sc:0;
- syncSegs(el);
  el.querySelectorAll('.rng').forEach(fill);markPlaying();updateNav();applyBn(el);$('#addbtn').style.display=['tracks','artists','folder'].includes(view.t)?'':'none';
  const ids=new Set(shown.map(t=>t.id));[...sel].forEach(id=>{if(!ids.has(id))sel.delete(id)});updSel();
 }
@@ -1913,6 +2132,8 @@ function settingsHTML(){
   ${row('Тема','Тёмная, светлая или как в вашей системе',seg('theme',[['dark','Тёмная'],['light','Светлая'],['auto','Авто']]))}
   ${row('Акцентный цвет','Кнопки, ползунки и подсветка',cols.map(c=>`<button class="swc${S.accent===c?' on':''}" data-set="accent" data-val="${c}" style="background:${c}" aria-label="Цвет ${c}"></button>`).join('')+`<input type="color" data-set="accent" value="${S.accent}" aria-label="Свой цвет">`)}
   ${row('Размер точечного шрифта','Заголовки, время и название трека',rg('dotSize',50,140,'%'))}
+   ${row('Размер точек','Диаметр каждой точки: от мелких до почти слитных',rg('dotGrid',50,140,'%'))}
+   ${row('Мелкая сетка точек','Каждая точка делится на четыре: буквы мельче и плотнее, текст детальнее',tg('dotFine'))}
   ${row('Цвета подвижного фона','Первый цвет совпадает с акцентным. Второй можно выбрать отдельно или оставить авто',`<button class="chip${S.bg2?'':' on'}" data-set="bg2" data-val="">Авто</button>`+cols.map(c=>`<button class="swc${S.bg2===c?' on':''}" data-set="bg2" data-val="${c}" style="background:${c}" aria-label="Цвет ${c}"></button>`).join('')+`<input type="color" data-set="bg2" value="${S.bg2||S.accent}" aria-label="Свой цвет">`)}
   ${row('Цвета фона из обложки','Цвета подвижного фона подстраиваются под обложку играющего трека',tg('glowCover'))}
   ${row('Скругление углов','От строгих углов до мягких форм',rg('radius',0,24,' px'))}
@@ -1943,6 +2164,11 @@ function settingsHTML(){
   ${row('Обложка','Скруглённый квадрат или вращающийся винил',seg('fsCover',[['square','Квадрат'],['vinyl','Винил']]))}
   ${row('Следующий трек','Плашка в углу появляется за 10 секунд до конца трека',tg('fsNext'))}
   ${row('Визуализатор','Белые точки внизу экрана двигаются под музыку',tg('fsViz'))}
+ </div>
+ <div class="sec"><h3>Тексты песен</h3>
+  ${row('Текст в панели трека','Блок с текстом песни под плеером, с подсветкой текущей строки',tg('lyShow'))}
+  ${row('Искать тексты в интернете','Если текста нет в файле, он подтягивается из открытой базы LRCLIB. Название, исполнитель и альбом трека отправляются в этот сервис. Работает в десктопном приложении',tg('lyAuto'))}
+  ${row('Строка текста в полноэкранном режиме','Текст песни в левом верхнем углу, текущая строка подсвечена (нужен текст с таймкодами)',tg('fsLyrics'))}
  </div>
  <div class="sec"><h3>Воспроизведение</h3>
   ${row('Тип перемешивания','Умное: недавно проигранные треки не попадают в начало нового круга, память сохраняется между запусками. Обычное: простой случайный порядок',seg('shuffleType',[['smart','Умное'],['regular','Обычное']]))}
@@ -2140,11 +2366,11 @@ function vizColors(){const cs=getComputedStyle(document.documentElement);vc={on:
 })();
 
 /* ---------- язык ---------- */
-const EN={"Воспроизведение": "Playback", "Тип перемешивания": "Shuffle type", "Умное": "Smart", "Обычное": "Regular", "Умное: недавно проигранные треки не попадают в начало нового круга, память сохраняется между запусками. Обычное: простой случайный порядок": "Smart: recently played tracks stay out of the start of a new round, and the memory is kept between launches. Regular: a plain random order", "Память умного перемешивания": "Smart shuffle memory", "Сколько последних треков не ставить в начало нового круга": "How many recent tracks to keep out of the start of a new round", "Умное перемешивание": "Smart shuffle", "Перемешивание включено": "Shuffle on", "Умное перемешивание: недавние треки отодвинуты": "Smart shuffle: recent tracks are pushed back","Исполнители":"Artists","Размер точечного шрифта": "Dot font size", "Заголовки, время и название трека": "Headings, time and track title", "Выравнивание текста в панели трека": "Text alignment in the track panel", "Название, исполнители и альбом": "Title, artists and album", "Слева": "Left", "По центру": "Centered", "Белые точки внизу экрана двигаются под музыку": "White dots at the bottom of the screen move to the music","Полноэкранный режим": "Fullscreen mode", "Фон": "Background", "Цвета градиента берутся из обложки играющего трека или из цветов интерфейса": "Gradient colors come from the playing track’s cover or from the interface colors", "Из обложки": "From cover", "Из цветов интерфейса": "From interface colors", "Скруглённый квадрат или вращающийся винил": "A rounded square or a spinning vinyl", "Квадрат": "Square", "Винил": "Vinyl", "Следующий трек": "Next track", "Плашка в углу появляется за 10 секунд до конца трека": "The corner card appears 10 seconds before the track ends", "Полный экран": "Full screen", "Выйти из полноэкранного режима": "Exit full screen","Перемешать ещё раз":"Shuffle again","Далее":"Next up","Открыть очередь":"Open queue","Очередь": "Queue", "Очередь пуста. Нажмите «⋯» у трека и выберите «Играть следующим».": "The queue is empty. Click “⋯” on a track and choose “Play next”.", "Перемешивание включено: очередь перемешана": "Shuffle is on: the queue is shuffled", "Убрать из очереди": "Remove from queue", "Очередь Spotify только для чтения": "The Spotify queue is read-only", "Свернуть": "Minimize", "Развернуть": "Maximize", "О приложении": "About", "Музыкальный плеер в стиле Nothing": "A music player in the Nothing style","Подключение к Spotify работает только в десктопном приложении NothTune.": "The Spotify connection works only in the NothTune desktop app.", "Подключите свой аккаунт Spotify Premium: библиотека и поиск будут в этом приложении, а музыка играет в обычном Spotify на этом компьютере или телефоне. NothTune работает как пульт.": "Connect your Spotify Premium account: your library and search live in this app, while the music plays in the regular Spotify on this computer or phone. NothTune works as a remote.", "Откройте панель разработчика Spotify и нажмите Create app.": "Open the Spotify developer dashboard and click Create app.", "Открыть панель разработчика": "Open developer dashboard", "В поле Redirect URI вставьте этот адрес и отметьте Web API:": "Paste this address into the Redirect URI field and tick Web API:", "Скопируйте Client ID приложения и вставьте его ниже.": "Copy the app’s Client ID and paste it below.", "Сохранить": "Save", "Нужен Premium у владельца приложения. Другие аккаунты придётся добавить вручную в User Management (до 5 человек).": "The app owner needs Premium. Other accounts must be added manually under User Management (up to 5 people).", "Войдите в аккаунт Spotify Premium, чтобы видеть свою библиотеку и управлять воспроизведением.": "Sign in to your Spotify Premium account to see your library and control playback.", "Войти через Spotify": "Sign in with Spotify", "Сменить Client ID": "Change Client ID", "Любимые треки": "Liked songs", "Поиск": "Search", "Выйти": "Sign out", "Загрузка…": "Loading…", "Показать ещё": "Show more", "Введите запрос в строке поиска сверху.": "Type a query in the search bar above.", "Треки": "Tracks", "Плейлист Spotify": "Spotify playlist", "Альбом Spotify": "Spotify album", "Состав этого плейлиста Spotify не отдаёт (доступны только свои плейлисты). Его можно запустить кнопкой воспроизведения.": "Spotify doesn’t share this playlist’s contents (only your own playlists are available). You can still start it with the play button.", "Данные и обложки: Spotify": "Data and artwork: Spotify", "Откройте Spotify на компьютере или телефоне и повторите": "Open Spotify on a computer or phone and try again", "Spotify отклонил запрос. Нужен Premium и разрешения приложения": "Spotify rejected the request. Premium and app permissions are required", "Слишком много запросов, подождите немного": "Too many requests, wait a moment", "Нет связи со Spotify": "Can’t reach Spotify", "Войдите в Spotify заново": "Sign in to Spotify again", "Client ID выглядит неверно (32 символа)": "The Client ID looks wrong (32 characters)", "Открываю браузер для входа…": "Opening the browser to sign in…", "Вход выполнен": "Signed in", "Не удалось войти": "Couldn’t sign in", "Эквалайзер не влияет на звук Spotify": "The equalizer doesn’t affect Spotify audio","Фото исполнителей из интернета": "Artist photos from the internet", "Для новых папок исполнителей фото и описание подтягиваются из открытых каталогов (Deezer, TheAudioDB). Названия артистов отправляются в эти сервисы. Работает в десктопном приложении": "For new artist folders the photo and description are pulled from open catalogs (Deezer, TheAudioDB). Artist names are sent to those services. Works in the desktop app", "Найти для всех без фото": "Find for all without a photo", "Пройтись по папкам исполнителей, у которых ещё нет фото": "Go through artist folders that don’t have a photo yet", "Найти": "Find", "Найти фото в интернете": "Find photo on the internet", "Ищу фото…": "Looking for a photo…", "Фото найдено": "Photo found", "Поиск фото работает в десктопном приложении": "Photo search works in the desktop app","Перейти к исполнителю": "Go to artist", "Изменить описание…": "Edit description…", "Описание и баннер": "Description and banner", "Статистика": "Statistics", "Прослушано": "Listened", "Воспроизведений": "Plays", "Доля от всего": "Share of total", "Любимый трек": "Top track", "Всего прослушано": "Total listened", "Треков прослушано": "Tracks played", "Исполнителей": "Artists", "Последние 14 дней": "Last 14 days", "Топ исполнителей": "Top artists", "Топ треков": "Top tracks", "Статистики пока нет. Включите любой трек — минуты начнут считаться.": "No statistics yet. Play any track and the minutes will start counting.", "Статистика прослушивания": "Listening statistics", "Время и число прослушиваний по трекам и исполнителям": "Time and play counts by track and artist", "Очистить статистику?": "Clear statistics?", "История прослушивания будет удалена. Библиотека не изменится.": "Your listening history will be deleted. The library stays untouched.", "Статистика очищена": "Statistics cleared", "Цвета подвижного фона": "Moving background colors", "Первый цвет совпадает с акцентным. Второй можно выбрать отдельно или оставить авто": "The first color matches the accent. Pick the second one or leave it on auto", "Цвета фона из обложки": "Background colors from cover", "Цвета подвижного фона подстраиваются под обложку играющего трека": "Background colors adapt to the cover of the playing track","Пауза":"Pause","Об исполнителях":"About the artists","Вращение обложки":"Spinning cover","Пластинка в панели трека вращается во время музыки":"The disc in the track panel spins while music plays","Точечный режим":"Dot mode","+ Новый плейлист…": "+ New playlist…", "NothTune — музыкальный плеер": "NothTune — music player", "Авто": "Auto", "Акцентный цвет": "Accent color", "Альбом": "Album", "Альбомы": "Albums", "Анимации": "Animations", "Аудиофайлы не найдены": "No audio files found", "Баннер": "Banner", "Басы": "Bass", "Библиотека": "Library", "Бросьте картинку на папку исполнителя или откройте плейлист": "Drop the image onto an artist folder or open a playlist", "В браузере папку нельзя подключить навсегда: файлы импортируются один раз. Автозагрузка из выбранного пути работает в десктопном приложении": "A browser can’t keep a folder connected permanently, so files are imported once. Auto-loading from a chosen path works in the desktop app", "В конец очереди": "Add to end of queue", "В очередь": "Add to queue", "В плейлист": "Add to playlist", "Вернуть все полосы в ноль": "Set all bands back to zero", "Визуализатор": "Visualizer", "Включён": "On", "Внешний вид": "Appearance", "Во время музыки градиент плавно переливается и движется": "While music plays, the gradient flows and shifts smoothly", "Вокал": "Vocal", "Время": "Time", "Все треки": "All tracks", "Все треки и плейлисты будут удалены из приложения. Файлы на компьютере останутся.": "All tracks and playlists will be removed from the app. Files on your computer will remain.", "Все эти треки уже в плейлисте": "All these tracks are already in the playlist", "Выберите трек, чтобы увидеть обложку и информацию об исполнителе": "Pick a track to see its cover and artist info", "Выбрать все": "Select all", "Выбрать несколько": "Select multiple", "Выбрать папку…": "Choose folder…", "Выбрать файлы…": "Choose files…", "Выбрать…": "Choose…", "Выключен": "Off", "Готово": "Done", "Градиент в цвет обложки играющего трека": "Gradient matching the cover of the playing track", "Громкость": "Volume", "Данные": "Data", "Действия": "Actions", "Для длинных названий плейлистов": "For long playlist names", "Добавить в «Моя музыка»: папка исполнителя создастся сама": "Add to “My music”: the artist folder will be created automatically", "Добавить в плейлист": "Add to playlist", "Добавить музыку": "Add music", "Добавить папку": "Add folder", "Добавить файлы": "Add files", "Добавлено в очередь": "Added to queue", "Добавляю музыку…": "Adding music…", "Добавьте музыку с компьютера. Файлы сохранятся в браузере, и библиотека будет ждать вас при следующем запуске.": "Add music from your computer. Files are kept in the app, and your library will be waiting next time.", "Живой фон": "Live background", "Завершить выбор": "Finish selecting", "Загружаю музыку из папки…": "Loading music from the folder…", "Загрузить баннер…": "Upload banner…", "Загрузить фото исполнителя": "Upload artist photo", "Закрыть": "Close", "Звук": "Sound", "Здесь пока тихо": "It’s quiet here for now", "Играть": "Play", "Играть / пауза": "Play / pause", "Играть или пауза": "Play or pause", "Играть следующим": "Play next", "Импортировать папку…": "Import folder…", "Исполнитель": "Artist", "Источник музыки": "Music source", "Классический": "Classic", "Кнопки, ползунки и подсветка": "Buttons, sliders and highlights", "Компактная": "Compact", "Компактный вид вмещает больше треков": "Compact view fits more tracks", "Масштаб интерфейса": "Interface scale", "Миниатюры рядом с названием трека": "Thumbnails next to track titles", "Моноширинный": "Monospace", "Моя музыка": "My music", "Музыка подгружается из неё при каждом запуске. Новые файлы подхватываются, удалённые исчезают. Подпапки читаются как исполнители и альбомы": "Music is loaded from it on every launch. New files are picked up and removed ones disappear. Subfolders are read as artists and albums", "Название": "Title", "Название, исполнитель или альбом": "Title, artist or album", "Настройки": "Settings", "Настройки по умолчанию": "Default settings", "Настройки сброшены": "Settings reset", "Начертание во всём приложении": "Typeface across the whole app", "Не удалось открыть картинку": "Couldn’t open the image", "Не хватило места для фото": "Not enough storage for the photo", "Неизвестный альбом": "Unknown album", "Неизвестный исполнитель": "Unknown artist", "Ничего не играет": "Nothing playing", "Ничего не найдено. Проверьте написание.": "Nothing found. Check the spelling.", "Новая папка": "New folder", "Новая папка исполнителя": "New artist folder", "Новый плейлист": "New playlist", "Новых файлов нет": "No new files", "Об исполнителе": "About the artist", "Обложка": "Cover", "Обложки в списках": "Covers in lists", "Обновить": "Refresh", "Обычная": "Regular", "Округлый": "Rounded", "Описание": "Description", "Описание пока не добавлено.": "No description yet.", "Останавливать анимацию фона и визуализатор, когда окно свёрнуто или неактивно": "Pause the background animation and visualizer when the window is minimized or inactive", "От строгих углов до мягких форм": "From sharp corners to soft shapes", "Отключить": "Disconnect", "Отключить папку с музыкой?": "Disconnect the music folder?", "Открыть": "Open", "Открыть панель трека": "Open track panel", "Открыть папку": "Open folder", "Отмена": "Cancel", "Отпустите файлы, чтобы добавить в библиотеку": "Drop files to add them to the library", "Очистить": "Clear", "Очистить библиотеку?": "Clear the library?", "Панель трека": "Track panel", "Папка исполнителя": "Artist folder", "Папка не выбрана": "No folder selected", "Папка пуста. Перетащите сюда аудиофайлы.": "This folder is empty. Drop audio files here.", "Папка с музыкой": "Music folder", "Папки исполнителей": "Artist folders", "Переименовать": "Rename", "Переименовать папку": "Rename folder", "Переименовать плейлист": "Rename playlist", "Перемешать": "Shuffle", "Перемотка": "Seek", "Перетащите аудиофайлы в окно: они попадут в «Моя музыка» и в папку исполнителя, а недостающая папка создастся сама. Файл, брошенный прямо на папку, ляжет в неё.": "Drop audio files into the window: they go to “My music” and into the artist’s folder, which is created automatically if missing. A file dropped right onto a folder goes into it.", "Переходы и «эквалайзер» у играющего трека": "Transitions and the “equalizer” on the playing track", "Плейлист": "Playlist", "Плейлист пуст. Нажмите «⋯» у любого трека и выберите «Добавить в плейлист».": "This playlist is empty. Click “⋯” on any track and choose “Add to playlist”.", "Плейлисты": "Playlists", "Плотность списков": "List density", "Повтор": "Repeat", "Поиск": "Search", "Предыдущий": "Previous", "Проверять папку на новые и удалённые файлы каждый раз при открытии приложения": "Check the folder for new and removed files every time the app opens", "Пять полос и готовые пресеты. Тот же эквалайзер открывается кнопкой в панели плеера": "Five bands and ready-made presets. The same equalizer opens from the button in the player bar", "Размер карточек": "Card size", "Размер текста и элементов": "Size of text and elements", "Ровный": "Flat", "Рок": "Rock", "С засечками": "Serif", "Сбросить": "Reset", "Сбросить эквалайзер": "Reset equalizer", "Светлая": "Light", "Свой цвет": "Custom color", "Сейчас играет": "Now playing", "Сканировать при запуске": "Scan on launch", "Скругление углов": "Corner rounding", "Следующий": "Next", "Сменить обложку": "Change cover", "Сменить тему": "Switch theme", "Сменить фото исполнителя": "Change artist photo", "Снять выделение": "Clear selection", "Создать": "Create", "Сохранить": "Save", "Списки и обложки": "Lists and covers", "Справа открываются обложка, исполнитель и мини-плеер при запуске трека": "The cover, artist and a mini player open on the right when a track starts", "Столбики звука в панели плеера": "Sound bars in the player bar", "Сыграет следующим": "Will play next", "Тема": "Theme", "Тема, цвета и размеры вернутся к исходным": "Theme, colors and sizes return to their defaults", "Треки из этой папки будут убраны из библиотеки. Сами файлы на диске не изменятся.": "Tracks from this folder will be removed from the library. The files on disk won’t change.", "Треки останутся в библиотеке.": "The tracks will stay in the library.", "Тёмная": "Dark", "Тёмная, светлая или как в вашей системе": "Dark, light or follow your system", "Убрать баннер": "Remove banner", "Убрать из плейлиста": "Remove from playlist", "Убрать обложку": "Remove cover", "Убрать фото": "Remove photo", "Удалить": "Delete", "Удалить из библиотеки": "Delete from library", "Удалить из библиотеки?": "Delete from library?", "Удалить папку": "Delete folder", "Удалить плейлист": "Delete playlist", "Удалить пустую папку": "Delete empty folder", "Уже в плейлисте": "Already in the playlist", "Файлы на вашем компьютере останутся.": "Files on your computer will remain.", "Фото": "Photo", "Цвет": "Color", "Цветной фон": "Colored background", "Ширина боковой панели": "Sidebar width", "Шрифт": "Font", "Эквалайзер": "Equalizer", "Экономия в фоне": "Save power in background", "Эти файлы уже есть в библиотеке": "These files are already in the library", "Язык": "Language", "Язык / Language": "Language", "Язык интерфейса": "Interface language", "Яркий": "Bright", "или перетащите аудиофайлы в окно": "or drop audio files into the window"};
+const EN={"Текст": "Lyrics", "Найти": "Find", "Править": "Edit", "Из файла": "From file", "Удалить": "Delete", "Ищу текст…": "Looking for lyrics…", "Текста для этого трека пока нет": "No lyrics for this track yet", "Текст не найден": "Lyrics not found", "Поиск текстов работает в десктопном приложении": "Lyrics search works in the desktop app", "Из тегов файла": "From file tags", "Файл рядом": "File next to track", "Вручную": "Manual", "Текст песни": "Song lyrics", "Можно вставить обычный текст или текст с таймкодами [мм:сс.xx] (формат LRC).": "You can paste plain text or text with timestamps [mm:ss.xx] (LRC format).", "Тексты песен": "Song lyrics", "Текст в панели трека": "Lyrics in the track panel", "Блок с текстом песни под плеером, с подсветкой текущей строки": "A lyrics block under the player that highlights the current line", "Искать тексты в интернете": "Look up lyrics online", "Если текста нет в файле, он подтягивается из открытой базы LRCLIB. Название, исполнитель и альбом трека отправляются в этот сервис. Работает в десктопном приложении": "If a file has no lyrics, they are fetched from the open LRCLIB database. The track title, artist and album are sent to that service. Works in the desktop app", "Строка текста в полноэкранном режиме": "Lyrics line in fullscreen mode", "Текст песни в левом верхнем углу, текущая строка подсвечена (нужен текст с таймкодами)": "Lyrics in the top-left corner with the current line highlighted (needs lyrics with timestamps)", "Для этих файлов нет совпадающих треков": "No matching tracks for these files","Воспроизведение": "Playback", "Тип перемешивания": "Shuffle type", "Умное": "Smart", "Обычное": "Regular", "Умное: недавно проигранные треки не попадают в начало нового круга, память сохраняется между запусками. Обычное: простой случайный порядок": "Smart: recently played tracks stay out of the start of a new round, and the memory is kept between launches. Regular: a plain random order", "Память умного перемешивания": "Smart shuffle memory", "Сколько последних треков не ставить в начало нового круга": "How many recent tracks to keep out of the start of a new round", "Умное перемешивание": "Smart shuffle", "Перемешивание включено": "Shuffle on", "Умное перемешивание: недавние треки отодвинуты": "Smart shuffle: recent tracks are pushed back","Исполнители":"Artists","Размер точечного шрифта": "Dot font size", "Размер точек": "Dot size", "Диаметр каждой точки: от мелких до почти слитных": "Diameter of each dot: from small to almost merged", "Мелкая сетка точек": "Fine dot grid", "Каждая точка делится на четыре: буквы мельче и плотнее, текст детальнее": "Every dot is split into four: smaller, denser letters with more detail", "Заголовки, время и название трека": "Headings, time and track title", "Выравнивание текста в панели трека": "Text alignment in the track panel", "Название, исполнители и альбом": "Title, artists and album", "Слева": "Left", "По центру": "Centered", "Белые точки внизу экрана двигаются под музыку": "White dots at the bottom of the screen move to the music","Полноэкранный режим": "Fullscreen mode", "Фон": "Background", "Цвета градиента берутся из обложки играющего трека или из цветов интерфейса": "Gradient colors come from the playing track’s cover or from the interface colors", "Из обложки": "From cover", "Из цветов интерфейса": "From interface colors", "Скруглённый квадрат или вращающийся винил": "A rounded square or a spinning vinyl", "Квадрат": "Square", "Винил": "Vinyl", "Следующий трек": "Next track", "Плашка в углу появляется за 10 секунд до конца трека": "The corner card appears 10 seconds before the track ends", "Полный экран": "Full screen", "Выйти из полноэкранного режима": "Exit full screen","Перемешать ещё раз":"Shuffle again","Далее":"Next up","Открыть очередь":"Open queue","Очередь": "Queue", "Очередь пуста. Нажмите «⋯» у трека и выберите «Играть следующим».": "The queue is empty. Click “⋯” on a track and choose “Play next”.", "Перемешивание включено: очередь перемешана": "Shuffle is on: the queue is shuffled", "Убрать из очереди": "Remove from queue", "Очередь Spotify только для чтения": "The Spotify queue is read-only", "Свернуть": "Minimize", "Развернуть": "Maximize", "О приложении": "About", "Музыкальный плеер в стиле Nothing": "A music player in the Nothing style","Подключение к Spotify работает только в десктопном приложении NothTune.": "The Spotify connection works only in the NothTune desktop app.", "Подключите свой аккаунт Spotify Premium: библиотека и поиск будут в этом приложении, а музыка играет в обычном Spotify на этом компьютере или телефоне. NothTune работает как пульт.": "Connect your Spotify Premium account: your library and search live in this app, while the music plays in the regular Spotify on this computer or phone. NothTune works as a remote.", "Откройте панель разработчика Spotify и нажмите Create app.": "Open the Spotify developer dashboard and click Create app.", "Открыть панель разработчика": "Open developer dashboard", "В поле Redirect URI вставьте этот адрес и отметьте Web API:": "Paste this address into the Redirect URI field and tick Web API:", "Скопируйте Client ID приложения и вставьте его ниже.": "Copy the app’s Client ID and paste it below.", "Сохранить": "Save", "Нужен Premium у владельца приложения. Другие аккаунты придётся добавить вручную в User Management (до 5 человек).": "The app owner needs Premium. Other accounts must be added manually under User Management (up to 5 people).", "Войдите в аккаунт Spotify Premium, чтобы видеть свою библиотеку и управлять воспроизведением.": "Sign in to your Spotify Premium account to see your library and control playback.", "Войти через Spotify": "Sign in with Spotify", "Сменить Client ID": "Change Client ID", "Любимые треки": "Liked songs", "Поиск": "Search", "Выйти": "Sign out", "Загрузка…": "Loading…", "Показать ещё": "Show more", "Введите запрос в строке поиска сверху.": "Type a query in the search bar above.", "Треки": "Tracks", "Плейлист Spotify": "Spotify playlist", "Альбом Spotify": "Spotify album", "Состав этого плейлиста Spotify не отдаёт (доступны только свои плейлисты). Его можно запустить кнопкой воспроизведения.": "Spotify doesn’t share this playlist’s contents (only your own playlists are available). You can still start it with the play button.", "Данные и обложки: Spotify": "Data and artwork: Spotify", "Откройте Spotify на компьютере или телефоне и повторите": "Open Spotify on a computer or phone and try again", "Spotify отклонил запрос. Нужен Premium и разрешения приложения": "Spotify rejected the request. Premium and app permissions are required", "Слишком много запросов, подождите немного": "Too many requests, wait a moment", "Нет связи со Spotify": "Can’t reach Spotify", "Войдите в Spotify заново": "Sign in to Spotify again", "Client ID выглядит неверно (32 символа)": "The Client ID looks wrong (32 characters)", "Открываю браузер для входа…": "Opening the browser to sign in…", "Вход выполнен": "Signed in", "Не удалось войти": "Couldn’t sign in", "Эквалайзер не влияет на звук Spotify": "The equalizer doesn’t affect Spotify audio","Фото исполнителей из интернета": "Artist photos from the internet", "Для новых папок исполнителей фото и описание подтягиваются из открытых каталогов (Deezer, TheAudioDB). Названия артистов отправляются в эти сервисы. Работает в десктопном приложении": "For new artist folders the photo and description are pulled from open catalogs (Deezer, TheAudioDB). Artist names are sent to those services. Works in the desktop app", "Найти для всех без фото": "Find for all without a photo", "Пройтись по папкам исполнителей, у которых ещё нет фото": "Go through artist folders that don’t have a photo yet", "Найти": "Find", "Найти фото в интернете": "Find photo on the internet", "Ищу фото…": "Looking for a photo…", "Фото найдено": "Photo found", "Поиск фото работает в десктопном приложении": "Photo search works in the desktop app","Перейти к исполнителю": "Go to artist", "Изменить описание…": "Edit description…", "Описание и баннер": "Description and banner", "Статистика": "Statistics", "Прослушано": "Listened", "Воспроизведений": "Plays", "Доля от всего": "Share of total", "Любимый трек": "Top track", "Всего прослушано": "Total listened", "Треков прослушано": "Tracks played", "Исполнителей": "Artists", "Последние 14 дней": "Last 14 days", "Топ исполнителей": "Top artists", "Топ треков": "Top tracks", "Статистики пока нет. Включите любой трек — минуты начнут считаться.": "No statistics yet. Play any track and the minutes will start counting.", "Статистика прослушивания": "Listening statistics", "Время и число прослушиваний по трекам и исполнителям": "Time and play counts by track and artist", "Очистить статистику?": "Clear statistics?", "История прослушивания будет удалена. Библиотека не изменится.": "Your listening history will be deleted. The library stays untouched.", "Статистика очищена": "Statistics cleared", "Цвета подвижного фона": "Moving background colors", "Первый цвет совпадает с акцентным. Второй можно выбрать отдельно или оставить авто": "The first color matches the accent. Pick the second one or leave it on auto", "Цвета фона из обложки": "Background colors from cover", "Цвета подвижного фона подстраиваются под обложку играющего трека": "Background colors adapt to the cover of the playing track","Пауза":"Pause","Об исполнителях":"About the artists","Вращение обложки":"Spinning cover","Пластинка в панели трека вращается во время музыки":"The disc in the track panel spins while music plays","Точечный режим":"Dot mode","+ Новый плейлист…": "+ New playlist…", "NothTune — музыкальный плеер": "NothTune — music player", "Авто": "Auto", "Акцентный цвет": "Accent color", "Альбом": "Album", "Альбомы": "Albums", "Анимации": "Animations", "Аудиофайлы не найдены": "No audio files found", "Баннер": "Banner", "Басы": "Bass", "Библиотека": "Library", "Бросьте картинку на папку исполнителя или откройте плейлист": "Drop the image onto an artist folder or open a playlist", "В браузере папку нельзя подключить навсегда: файлы импортируются один раз. Автозагрузка из выбранного пути работает в десктопном приложении": "A browser can’t keep a folder connected permanently, so files are imported once. Auto-loading from a chosen path works in the desktop app", "В конец очереди": "Add to end of queue", "В очередь": "Add to queue", "В плейлист": "Add to playlist", "Вернуть все полосы в ноль": "Set all bands back to zero", "Визуализатор": "Visualizer", "Включён": "On", "Внешний вид": "Appearance", "Во время музыки градиент плавно переливается и движется": "While music plays, the gradient flows and shifts smoothly", "Вокал": "Vocal", "Время": "Time", "Все треки": "All tracks", "Все треки и плейлисты будут удалены из приложения. Файлы на компьютере останутся.": "All tracks and playlists will be removed from the app. Files on your computer will remain.", "Все эти треки уже в плейлисте": "All these tracks are already in the playlist", "Выберите трек, чтобы увидеть обложку и информацию об исполнителе": "Pick a track to see its cover and artist info", "Выбрать все": "Select all", "Выбрать несколько": "Select multiple", "Выбрать папку…": "Choose folder…", "Выбрать файлы…": "Choose files…", "Выбрать…": "Choose…", "Выключен": "Off", "Готово": "Done", "Градиент в цвет обложки играющего трека": "Gradient matching the cover of the playing track", "Громкость": "Volume", "Данные": "Data", "Действия": "Actions", "Для длинных названий плейлистов": "For long playlist names", "Добавить в «Моя музыка»: папка исполнителя создастся сама": "Add to “My music”: the artist folder will be created automatically", "Добавить в плейлист": "Add to playlist", "Добавить музыку": "Add music", "Добавить папку": "Add folder", "Добавить файлы": "Add files", "Добавлено в очередь": "Added to queue", "Добавляю музыку…": "Adding music…", "Добавьте музыку с компьютера. Файлы сохранятся в браузере, и библиотека будет ждать вас при следующем запуске.": "Add music from your computer. Files are kept in the app, and your library will be waiting next time.", "Живой фон": "Live background", "Завершить выбор": "Finish selecting", "Загружаю музыку из папки…": "Loading music from the folder…", "Загрузить баннер…": "Upload banner…", "Загрузить фото исполнителя": "Upload artist photo", "Закрыть": "Close", "Звук": "Sound", "Здесь пока тихо": "It’s quiet here for now", "Играть": "Play", "Играть / пауза": "Play / pause", "Играть или пауза": "Play or pause", "Играть следующим": "Play next", "Импортировать папку…": "Import folder…", "Исполнитель": "Artist", "Источник музыки": "Music source", "Классический": "Classic", "Кнопки, ползунки и подсветка": "Buttons, sliders and highlights", "Компактная": "Compact", "Компактный вид вмещает больше треков": "Compact view fits more tracks", "Масштаб интерфейса": "Interface scale", "Миниатюры рядом с названием трека": "Thumbnails next to track titles", "Моноширинный": "Monospace", "Моя музыка": "My music", "Музыка подгружается из неё при каждом запуске. Новые файлы подхватываются, удалённые исчезают. Подпапки читаются как исполнители и альбомы": "Music is loaded from it on every launch. New files are picked up and removed ones disappear. Subfolders are read as artists and albums", "Название": "Title", "Название, исполнитель или альбом": "Title, artist or album", "Настройки": "Settings", "Настройки по умолчанию": "Default settings", "Настройки сброшены": "Settings reset", "Начертание во всём приложении": "Typeface across the whole app", "Не удалось открыть картинку": "Couldn’t open the image", "Не хватило места для фото": "Not enough storage for the photo", "Неизвестный альбом": "Unknown album", "Неизвестный исполнитель": "Unknown artist", "Ничего не играет": "Nothing playing", "Ничего не найдено. Проверьте написание.": "Nothing found. Check the spelling.", "Новая папка": "New folder", "Новая папка исполнителя": "New artist folder", "Новый плейлист": "New playlist", "Новых файлов нет": "No new files", "Об исполнителе": "About the artist", "Обложка": "Cover", "Обложки в списках": "Covers in lists", "Обновить": "Refresh", "Обычная": "Regular", "Округлый": "Rounded", "Описание": "Description", "Описание пока не добавлено.": "No description yet.", "Останавливать анимацию фона и визуализатор, когда окно свёрнуто или неактивно": "Pause the background animation and visualizer when the window is minimized or inactive", "От строгих углов до мягких форм": "From sharp corners to soft shapes", "Отключить": "Disconnect", "Отключить папку с музыкой?": "Disconnect the music folder?", "Открыть": "Open", "Открыть панель трека": "Open track panel", "Открыть папку": "Open folder", "Отмена": "Cancel", "Отпустите файлы, чтобы добавить в библиотеку": "Drop files to add them to the library", "Очистить": "Clear", "Очистить библиотеку?": "Clear the library?", "Панель трека": "Track panel", "Папка исполнителя": "Artist folder", "Папка не выбрана": "No folder selected", "Папка пуста. Перетащите сюда аудиофайлы.": "This folder is empty. Drop audio files here.", "Папка с музыкой": "Music folder", "Папки исполнителей": "Artist folders", "Переименовать": "Rename", "Переименовать папку": "Rename folder", "Переименовать плейлист": "Rename playlist", "Перемешать": "Shuffle", "Перемотка": "Seek", "Перетащите аудиофайлы в окно: они попадут в «Моя музыка» и в папку исполнителя, а недостающая папка создастся сама. Файл, брошенный прямо на папку, ляжет в неё.": "Drop audio files into the window: they go to “My music” and into the artist’s folder, which is created automatically if missing. A file dropped right onto a folder goes into it.", "Переходы и «эквалайзер» у играющего трека": "Transitions and the “equalizer” on the playing track", "Плейлист": "Playlist", "Плейлист пуст. Нажмите «⋯» у любого трека и выберите «Добавить в плейлист».": "This playlist is empty. Click “⋯” on any track and choose “Add to playlist”.", "Плейлисты": "Playlists", "Плотность списков": "List density", "Повтор": "Repeat", "Поиск": "Search", "Предыдущий": "Previous", "Проверять папку на новые и удалённые файлы каждый раз при открытии приложения": "Check the folder for new and removed files every time the app opens", "Пять полос и готовые пресеты. Тот же эквалайзер открывается кнопкой в панели плеера": "Five bands and ready-made presets. The same equalizer opens from the button in the player bar", "Размер карточек": "Card size", "Размер текста и элементов": "Size of text and elements", "Ровный": "Flat", "Рок": "Rock", "С засечками": "Serif", "Сбросить": "Reset", "Сбросить эквалайзер": "Reset equalizer", "Светлая": "Light", "Свой цвет": "Custom color", "Сейчас играет": "Now playing", "Сканировать при запуске": "Scan on launch", "Скругление углов": "Corner rounding", "Следующий": "Next", "Сменить обложку": "Change cover", "Сменить тему": "Switch theme", "Сменить фото исполнителя": "Change artist photo", "Снять выделение": "Clear selection", "Создать": "Create", "Сохранить": "Save", "Списки и обложки": "Lists and covers", "Справа открываются обложка, исполнитель и мини-плеер при запуске трека": "The cover, artist and a mini player open on the right when a track starts", "Столбики звука в панели плеера": "Sound bars in the player bar", "Сыграет следующим": "Will play next", "Тема": "Theme", "Тема, цвета и размеры вернутся к исходным": "Theme, colors and sizes return to their defaults", "Треки из этой папки будут убраны из библиотеки. Сами файлы на диске не изменятся.": "Tracks from this folder will be removed from the library. The files on disk won’t change.", "Треки останутся в библиотеке.": "The tracks will stay in the library.", "Тёмная": "Dark", "Тёмная, светлая или как в вашей системе": "Dark, light or follow your system", "Убрать баннер": "Remove banner", "Убрать из плейлиста": "Remove from playlist", "Убрать обложку": "Remove cover", "Убрать фото": "Remove photo", "Удалить": "Delete", "Удалить из библиотеки": "Delete from library", "Удалить из библиотеки?": "Delete from library?", "Удалить папку": "Delete folder", "Удалить плейлист": "Delete playlist", "Удалить пустую папку": "Delete empty folder", "Уже в плейлисте": "Already in the playlist", "Файлы на вашем компьютере останутся.": "Files on your computer will remain.", "Фото": "Photo", "Цвет": "Color", "Цветной фон": "Colored background", "Ширина боковой панели": "Sidebar width", "Шрифт": "Font", "Эквалайзер": "Equalizer", "Экономия в фоне": "Save power in background", "Эти файлы уже есть в библиотеке": "These files are already in the library", "Язык": "Language", "Язык / Language": "Language", "Язык интерфейса": "Interface language", "Яркий": "Bright", "или перетащите аудиофайлы в окно": "or drop audio files into the window"};
 const SUBS=[
  [/(\d+) (?:треков|трека|трек)(?![а-яё])/g,(m,n)=>n==1?'1 track':n+' tracks'],
  [/(\d+) (?:альбомов|альбома|альбом)(?![а-яё])/g,(m,n)=>n==1?'1 album':n+' albums'],
- [/(\d+) ч (\d+) мин/g,'$1 h $2 min'],[/(\d+) мин(?![а-яё])/g,'$1 min'],[/(\d+) сек(?![а-яё])/g,'$1 sec'],[/(\d+) исполнител(?:ей|я|ь)(?![а-яё])/g,(m,n)=>n==1?'1 artist':n+' artists'],[/^Найдено фото: /,'Photos found: '],[/^Версия /,'Version '],
+ [/(\d+) ч (\d+) мин/g,'$1 h $2 min'],[/(\d+) мин(?![а-яё])/g,'$1 min'],[/(\d+) сек(?![а-яё])/g,'$1 sec'],[/^Тексты добавлены: /,'Lyrics added: '],[/(\d+) исполнител(?:ей|я|ь)(?![а-яё])/g,(m,n)=>n==1?'1 artist':n+' artists'],[/^Найдено фото: /,'Photos found: '],[/^Версия /,'Version '],
  [/· папок: (\d+)/g,'· folders: $1'],[/(\S+) Гц/g,'$1 Hz'],
  [/Неизвестный исполнитель/g,'Unknown artist'],[/Неизвестный альбом/g,'Unknown album'],[/Разные исполнители/g,'Various artists'],
  [/^Выбрано: /,'Selected: '],
@@ -2210,7 +2436,7 @@ langUI();applyS();updateNow();
 if(lang==='en')trNode(document.body);
 if(window.aura&&window.aura.fontsCss){window.aura.fontsCss().then(css=>{if(css){const st=document.createElement('style');st.id='localfonts';st.textContent=css;document.head.appendChild(st);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(npOpen())fitLed();if(fsOpen())fitFs()})}}).catch(()=>{})}
 await openDB();
-(await dbAll()).forEach(addRec);(await imgAll()).forEach(x=>{IMG[x.key]=x.data});sortLib();
+(await dbAll()).forEach(addRec);(await imgAll()).forEach(x=>{IMG[x.key]=x.data});(await lyrAll()).forEach(x=>{LYR[x.id]=x});sortLib();
 PL.forEach(p=>p.ids=p.ids.filter(id=>byId.has(id)));
 renderPls();render();restoreQ();
 spInit();syncBg();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(npOpen())fitLed()});if(S.npOpen)toggleNp(true);if(S.autoScan)syncFolder();if(S.artPhotos)autoPhotos();

@@ -3,6 +3,8 @@ contextBridge.exposeInMainWorld('aura', {
   win: (action, val) => ipcRenderer.send('win', action, val),
   pickFolder: () => ipcRenderer.invoke('pick-folder'),
   fontsCss: () => ipcRenderer.invoke('fonts-css'),
+  lyricsLookup: (q) => ipcRenderer.invoke('lyrics-lookup', q),
+  readSidecar: (p) => ipcRenderer.invoke('read-sidecar', p),
   lookupArtist: (name, lang) => ipcRenderer.invoke('artist-lookup', name, lang),
   allowRoot: (dir) => ipcRenderer.invoke('allow-root', dir),
   scanFolder: (dir) => ipcRenderer.invoke('scan-folder', dir),
