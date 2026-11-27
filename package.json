@@ -1,7 +1,7 @@
 {
   "name": "nothtune",
-  "version": "1.4.2",
-  "description": "NothTune 1.4.2 — музыкальный плеер",
+  "version": "1.5.3",
+  "description": "NothTune 1.5.3 — музыкальный плеер",
   "main": "main.js",
   "author": "NothTune",
   "license": "MIT",
