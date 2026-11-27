@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="application-name" content="NothTune">
 <meta name="version" content="1.4.1">
+<meta name="author" content="qrenyx, Claude Code">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="NothTune — локальный музыкальный плеер для Windows, macOS и Linux. Библиотека остаётся на вашем диске, а интерфейс сделан в духе Nothing: OLED-чёрный, красный акцент и точечный шрифт.">
 <meta property="og:type" content="website">
@@ -439,6 +440,9 @@
   .foot-brand { max-width: 320px; }
   .foot-brand .brand { margin-bottom: 14px; }
   .foot-brand p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+  .foot-brand .maker { margin-top: 14px; color: var(--muted-2); font: 400 10px var(--font-mono); letter-spacing: .04em; }
+  .foot-brand .maker a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); transition: color .2s ease, border-color .2s ease; }
+  .foot-brand .maker a:hover { color: var(--text); border-color: var(--red); }
   .foot-col h4 { font: 400 9px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); margin: 5px 0 14px; }
   .foot-col a { display: block; color: var(--muted); text-decoration: none; font-size: 13px; padding: 4px 0; transition: color .2s ease; }
   .foot-col a:hover { color: var(--text); }
@@ -804,6 +808,7 @@
           <span class="brand-name">NothTune</span>
         </a>
         <p>Локальный музыкальный плеер для компьютера. Чёрный экран, красная точка и ваша музыка — без облака.</p>
+        <p class="maker">Разработчик: qrenyx и <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
       </div>
       <div class="foot-col">
         <h4>Продукт</h4>

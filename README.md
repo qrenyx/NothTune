@@ -2,6 +2,8 @@
 
 Версия 1.4.1
 
+Разработчик: **qrenyx** и [Claude Code](https://claude.com/claude-code).
+
 Сайт: **https://qrenyx.github.io/NothTune/**
 
 Локальный плеер: библиотека хранится на вашем компьютере, ничего не отправляется в интернет.
