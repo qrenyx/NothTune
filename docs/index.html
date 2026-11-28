@@ -30,6 +30,17 @@
       var saved = localStorage.getItem('nothtune-site-theme');
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
     } catch (e) {}
+
+    /* Always start at the top on a fresh open; keep deep links working. */
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    function startAtTop() {
+      if (!location.hash) window.scrollTo(0, 0);
+    }
+    if (document.readyState === 'complete') startAtTop();
+    else window.addEventListener('load', startAtTop, { once: true });
+    window.addEventListener('pageshow', function (e) {
+      if (!location.hash && e.persisted) startAtTop();
+    });
   })();
 </script>
 <style>
@@ -491,6 +502,7 @@
     width: min(96vw, 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0;
     background: none; color: #fff; overflow: visible;
   }
+  .lightbox:not([open]) { display: none; }
   .lightbox::backdrop { background: rgba(0, 0, 0, .88); backdrop-filter: blur(8px); }
   .lightbox img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; border-radius: 12px; }
   .lb-close {
