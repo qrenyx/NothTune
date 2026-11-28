@@ -116,6 +116,11 @@ and lines scroll smoothly (timestamped lyrics required; on narrow windows the bl
 
 Languages: English, Russian and Belarusian (Settings → Language or the globe button in the top-right corner). The default language follows the system. Belarusian plural forms (трэк / трэкі / трэкаў) are selected automatically.
 
+## Fonts
+
+Display type: [DotMatrix](https://github.com/papjamzzz/dotmatrix) by Jeremiah Smith, MIT.
+UI: Space Grotesk and Space Mono; Handjet is used as the Cyrillic fallback for display titles.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

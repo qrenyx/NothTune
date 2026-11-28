@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="github-repo" content="https://github.com/qrenyx/NothTune">
 <link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="preload" href="assets/fonts/DotMatrix-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
@@ -44,11 +45,18 @@
   })();
 </script>
 <style>
+  @font-face {
+    font-family: "DotMatrix";
+    src: url("assets/fonts/DotMatrix-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --wrap: 1200px;
     --r: 18px;
     --font-body: "Space Grotesk", "Inter", system-ui, sans-serif;
-    --font-dot: "Handjet", "Space Mono", monospace;
+    --font-dot: "DotMatrix", "Handjet", "Space Mono", monospace;
     --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
     --red: #d71921;
   }
@@ -85,6 +93,7 @@
     --shadow: 0 30px 80px rgba(0, 0, 0, .16);
   }
   * { box-sizing: border-box; }
+  h1, h2, .brand-name, .marquee span, .big { font-synthesis: none; }
   html { scroll-behavior: smooth; scroll-padding-top: 92px; }
   body {
     margin: 0;
@@ -274,10 +283,10 @@
 
   /* ---------- sections ---------- */
   .section { position: relative; z-index: 1; padding-top: clamp(78px, 10vw, 130px); }
-  .sec-head { max-width: 780px; margin-bottom: clamp(30px, 4vw, 48px); }
+  .sec-head { max-width: 1000px; margin-bottom: clamp(30px, 4vw, 48px); }
   .sec-head h2 {
     font-family: var(--font-dot); font-weight: 800; text-transform: uppercase;
-    font-size: clamp(40px, 5.4vw, 68px); line-height: .94; letter-spacing: .015em;
+    font-size: clamp(38px, 4.8vw, 60px); line-height: .94; letter-spacing: .015em;
     margin: 14px 0 16px;
   }
   .sec-head p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0; }
@@ -550,7 +559,8 @@
     .brand-name { font-size: 21px; }
     .icon-btn { width: 35px; height: 35px; }
     .hero { padding-top: 44px; }
-    h1 { font-size: clamp(52px, 16vw, 78px); line-height: .84; }
+    h1 { font-size: clamp(46px, 15vw, 78px); line-height: .84; }
+    h1 .red { white-space: nowrap; }
     .lead { font-size: 14px; }
     .cta-row { flex-direction: column; align-items: stretch; }
     .btn { width: 100%; }
