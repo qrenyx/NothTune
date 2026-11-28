@@ -1,121 +1,121 @@
-# NothTune — музыкальный плеер для компьютера
+# NothTune — a music player for your computer
 
-Версия 1.5.3
+Version 1.5.3
 
-Разработчик: **qrenyx** и [Claude Code](https://claude.com/claude-code).
+English | [Русский](README.ru.md)
 
-Сайт: **https://qrenyx.github.io/NothTune/**
+**Website:** https://qrenyx.github.io/NothTune/
 
-Локальный плеер: библиотека хранится на вашем компьютере, ничего не отправляется в интернет.
+Developer: **qrenyx** and [Claude Code](https://claude.com/claude-code).
 
-![NothTune — плейлист и панель Now Playing](docs/assets/library-playlist.jpg)
+NothTune is a local music player: your library stays on your computer, and nothing is uploaded to the cloud.
 
-## Что нового в 1.5.3
+![NothTune — playlist and Now Playing panel](docs/assets/library-playlist.jpg)
 
-- Беларусский интерфейс: третий язык, автоопределение по системе и правильные окончания числительных.
-- Защита от зависания при открытии панели трека: безопасный запуск и отчёт с последним шагом.
-- Ускорена панель трека: меньше перерисовок, обновление времени только при изменении и отложенный рендер текста.
-- Плавнее бегущие строки названий в панели трека и полноэкранном режиме.
-- Мелкие улучшения локализации и стабильности.
+## What's new in 1.5.3
 
-## Страница проекта (GitHub Pages)
+- Belarusian interface: a third language, detected automatically from the system and with correct plural endings.
+- Protection against track panel freezes: safe startup and a report showing the last step.
+- Faster track panel: fewer redraws, time updates only when the value changes, and deferred lyric rendering.
+- Smoother marquee scrolling for titles in the track panel and fullscreen mode.
+- Small localization and stability fixes.
 
-Сайт уже опубликован: **https://qrenyx.github.io/NothTune/**
+## Project page (GitHub Pages)
 
-Готовый лендинг лежит в `docs/` и отдаётся через GitHub Pages (ветка `main`, папка `/docs`).
-Если будете публиковать форк:
+The site is live at **https://qrenyx.github.io/NothTune/**.
 
-1. Загрузите проект в репозиторий на GitHub.
-2. Откройте **Settings → Pages**.
-3. В **Build and deployment** выберите **Deploy from a branch**, ветку `main` и папку `/docs`.
-4. Сохраните настройки. Сайт появится по адресу `https://<username>.github.io/<repo>/`.
+The landing page lives in `docs/` and is served by GitHub Pages from the `main` branch, `/docs` folder.
+To publish a fork:
 
-Ссылки на GitHub, Releases, Issues и README подставляются автоматически, если страница открыта с `github.io`.
-Для своего домена или нестандартной ссылки укажите репозиторий в `docs/index.html`:
+1. Push the project to a GitHub repository.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, the `main` branch and the `/docs` folder.
+4. Save. The site will appear at `https://<username>.github.io/<repo>/`.
 
-```html
-<meta name="github-repo" content="https://github.com/username/repo">
-```
+Repository links are configured in `docs/index.html` via `<meta name="github-repo">`.
 
-Скриншоты на странице демонстрационные и лежат в `docs/assets/`.
+## Quick start (Windows, macOS, Linux)
 
-## Быстрый запуск (Windows, macOS, Linux)
-
-1. Установите Node.js (LTS): https://nodejs.org
-2. Запустите:
-   - Windows — двойной клик по `run-windows.bat`
+1. Install Node.js (LTS): https://nodejs.org
+2. Run:
+   - Windows — double-click `run-windows.bat`
    - macOS / Linux — `./run-mac-linux.sh`
 
-При первом запуске скачаются зависимости (нужен интернет, ~1–2 минуты).
+Dependencies are downloaded on first launch (internet required, ~1–2 minutes).
 
-## Установщик (.exe / .dmg / .AppImage)
+## Installer (.exe / .dmg / .AppImage)
 
-- Windows: двойной клик по `build-installer-windows.bat` — в папке `dist` появятся установщик и portable-версия `.exe`.
-- macOS: `npm install && npm run dist:mac` (собирать нужно на Mac).
+- Windows: double-click `build-installer-windows.bat` — the `dist` folder will contain the installer and a portable `.exe`.
+- macOS: `npm install && npm run dist:mac` (must be built on a Mac).
 - Linux: `npm install && npm run dist:linux`.
 
-## Без установки
+## No installation
 
-Файл `index.html` — это весь плеер. Его можно открыть двойным кликом в Chrome или Edge.
+`index.html` is the whole player. Open it in Chrome or Edge with a double-click.
 
-## Папка с музыкой
+## Music folder
 
-Настройки → «Источник музыки» → «Выбрать…». Выбранная папка читается при каждом запуске:
-новые файлы добавляются, удалённые исчезают. Если в файлах нет тегов, исполнитель берётся
-из названия подпапки (`Музыка/Исполнитель/Альбом/трек.mp3`). Файлы не копируются — плеер
-читает их прямо с диска.
+Settings → Music source → Choose… The selected folder is scanned on every launch:
+new files are added and removed files disappear. If a file has no tags, the artist is taken
+from the parent folder name (`Music/Artist/Album/track.mp3`). Files are not copied — the player
+reads them directly from disk.
 
-## Оформление
+## Design
 
-Дизайн в стиле Nothing: OLED-чёрный, красный акцент, Handjet, Space Grotesk и Space Mono (по умолчанию интерфейс набран шрифтом с засечками, его можно сменить в Настройках → «Шрифт»). Названия, время и текст песен могут быть набраны шрифтом Handjet в режиме круглых точек (Настройки → «Круглые точки (Handjet)», по умолчанию выключено; если запуск завис, настройка отключится сама). Размер точки и мелкая сетка меняются в Настройки → «Размер точек» и «Мелкая сетка точек». В полноэкранном режиме столбики точек внизу плавно поднимаются при воспроизведении и плавно падают при паузе. При первом запуске с интернетом шрифты сохраняются на компьютер (папка данных приложения, подпапка fonts) и дальше работают без сети. Пока шрифтов нет, используются системные.
+Nothing-inspired design: OLED black, red accent, Handjet, Space Grotesk and Space Mono (the interface uses a serif font by default; change it in Settings → Font). Titles, time and lyrics can use Handjet in round-dot mode (Settings → Round dots (Handjet), off by default; if startup hangs, the setting turns itself off). Dot size and the fine dot grid are adjusted in Settings → Dot size and Fine dot grid. In fullscreen mode the dot columns at the bottom rise during playback and fall on pause. On first launch with internet access, fonts are saved to the computer (app data folder, `fonts` subfolder) and keep working offline. System fonts are used until then.
 
-## Фото исполнителей из интернета
+## Artist photos from the internet
 
-Настройки → «Источник музыки» → «Фото исполнителей из интернета». Для новых папок исполнителей приложение ищет фото
-в Deezer, а описание — в TheAudioDB (если оно ещё не задано). Кнопка с глобусом на странице исполнителя
-ищет вручную. Названия артистов отправляются в эти сервисы.
+Settings → Music source → Artist photos from the internet. For new artist folders the app looks up photos
+on Deezer and descriptions in TheAudioDB (if not already set). The globe button on the artist page
+searches manually. Artist names are sent to these services.
 
-## Spotify (режим пульта)
+## Spotify (remote mode)
 
-Раздел «Spotify» в боковой панели. Музыка играет в обычном приложении Spotify (нужен Premium), а NothTune показывает вашу библиотеку и управляет воспроизведением.
+The Spotify section is in the sidebar. Music plays in the regular Spotify app (Premium required), while NothTune shows your library and controls playback.
 
-1. Откройте https://developer.spotify.com/dashboard и создайте приложение (Create app).
-2. В Redirect URI укажите ровно `http://127.0.0.1:8898/callback`, отметьте Web API.
-3. Скопируйте Client ID, вставьте его в разделе «Spotify» и нажмите «Сохранить», затем «Войти через Spotify».
-4. Запустите Spotify на этом компьютере или телефоне, выберите трек в NothTune.
+1. Open https://developer.spotify.com/dashboard and create an app (Create app).
+2. Set the Redirect URI to exactly `http://127.0.0.1:8898/callback` and enable Web API.
+3. Copy the Client ID, paste it into the Spotify section, click Save, then Log in with Spotify.
+4. Start Spotify on this computer or phone and pick a track in NothTune.
 
-Эквалайзер и визуализатор на звук Spotify не влияют.
+The equalizer and visualizer do not affect Spotify audio.
 
-## Умное перемешивание
+## Smart shuffle
 
-Настройки → «Воспроизведение». «Умное» перемешивает все треки один раз за круг без повторов, помнит последние проигранные
-треки (по умолчанию 100, настраивается) и не ставит их в начало нового круга. Память и текущая очередь сохраняются между
-запусками. «Обычное» — простой случайный порядок без памяти.
-Кнопка «Назад» возвращает реально проигранный трек, «Вперёд» идёт дальше по очереди, а не выбирает случайный.
+Settings → Playback. Smart shuffle plays every track once per round, remembers recently played
+tracks (100 by default, configurable) and keeps them out of the start of a new round. Memory and the current queue
+persist between launches. Regular shuffle is a simple random order without memory.
+The Back button returns to the track that actually played; Forward follows the queue instead of picking a random track.
 
-## Тексты песен
+## Lyrics
 
-Блок «Текст» в панели трека: текущая строка подсвечивается (для текстов с таймкодами в формате LRC), клик по строке перематывает трек.
-Источники по порядку: сохранённый текст, теги файла (USLT, Vorbis LYRICS), файл `.lrc` / `.txt` с тем же именем рядом с треком
-(или перетащенный вместе с треком), затем поиск в открытой базе LRCLIB. Название, исполнитель и альбом отправляются в LRCLIB
-только при включённом поиске (Настройки → «Тексты песен»). Текст можно вставить или поправить вручную. В полноэкранном
-режиме текст показывается в левом верхнем углу без рамки: текущая строка крупная и яркая, соседние приглушены,
-строки плавно прокручиваются (нужен текст с таймкодами; на узких окнах блок уходит наверх над обложкой).
+The Lyrics block in the track panel highlights the current line (for LRC timestamps) and lets you click a line to seek.
+Sources, in order: saved lyrics, file tags (USLT, Vorbis LYRICS), a `.lrc` / `.txt` file with the same name next to the track
+(or dragged in with the track), then a search in the open LRCLIB database. Title, artist and album are sent to LRCLIB
+only when online search is enabled (Settings → Lyrics). Lyrics can be pasted or edited manually. In fullscreen
+mode lyrics appear in the top-left corner without a frame: the current line is large and bright, neighbouring lines are dimmed,
+and lines scroll smoothly (timestamped lyrics required; on narrow windows the block moves above the cover).
 
-## Тесты
+## Tests
 
-`npm test` — очередь (`tests/queue.test.js`), её подключение к плееру (`tests/glue.test.js`) и разбор текстов (`tests/lyrics.test.js`).
+`npm test` — queue (`tests/queue.test.js`), its integration with the player (`tests/glue.test.js`) and lyric parsing (`tests/lyrics.test.js`).
 
-## Возможности
+## Features
 
-- Раздел «Исполнители» с папками: перетащите файл в окно — он попадёт в «Моя музыка» и в папку исполнителя (папка создаётся сама). Файл, брошенный на папку, ляжет в неё.
-- Альбомы, плейлисты, поиск, очередь. Выделение нескольких треков (кнопка «Выбрать», Ctrl/Shift+клик) и добавление в плейлист.
-- Живой переливающийся фон во время музыки; в фоновом окне анимация останавливается.
-- Эквалайзер на 5 полос с пресетами (кнопка в панели плеера).
-- Панель трека справа: обложка, название, мини-плеер и блок об исполнителе (описание и баннер задаются в папке исполнителя). Баннеры и описания есть и у плейлистов.
-- Тексты песен: блок «Текст», подсветка текущей строки, перемотка по клику, LRCLIB, `.lrc` и теги файлов.
-- Полноэкранный режим (кнопка в нижней панели): градиентный фон из обложки или цветов интерфейса, обложка квадратом или винилом, плашка со следующим треком за 10 секунд до конца.
-- Интерфейс на русском, English и беларускай (кнопка справа сверху и в настройках).
-- Тёмная и светлая темы, настройки внешнего вида.
+- Artists section with folders: drag a file into the window and it lands in My Music and the artist folder (the folder is created automatically). A file dropped onto a folder goes into it.
+- Albums, playlists, search, queue. Multi-select tracks (the Select button, Ctrl/Shift+click) and add them to a playlist.
+- A living, shimmering background while music plays; animation stops in a background window.
+- Five-band equalizer with presets (button in the player bar).
+- Track panel on the right: cover, title, mini-player and an artist block (description and banner are set in the artist folder). Playlists also have banners and descriptions.
+- Lyrics: a Lyrics block, current-line highlighting, click-to-seek, LRCLIB, `.lrc` files and file tags.
+- Fullscreen mode (button in the bottom bar): a gradient background from the cover or interface colors, cover as a square or vinyl, and a next-track card 10 seconds before the end.
+- Russian, English and Belarusian interface (language button in the top-right corner and in Settings).
+- Dark and light themes, appearance settings.
+- Long track titles scroll smoothly in the track panel and fullscreen mode, even with interface animations disabled.
 
-Языки интерфейса: русский, English и беларуская (Настройки → «Язык» или кнопка с глобусом вверху справа). Язык по умолчанию определяется по языку системы. Для беларусского окончания числительных (трэк / трэкі / трэкаў) подбираются автоматически.
+Languages: English, Russian and Belarusian (Settings → Language or the globe button in the top-right corner). The default language follows the system. Belarusian plural forms (трэк / трэкі / трэкаў) are selected automatically.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,10 +7,14 @@
 <meta name="version" content="1.5.3">
 <meta name="author" content="qrenyx, Claude Code">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="NothTune — локальный музыкальный плеер для Windows, macOS и Linux. Библиотека остаётся на вашем диске, а интерфейс сделан в духе Nothing: OLED-чёрный, красный акцент и точечный шрифт.">
+<link rel="canonical" href="https://qrenyx.github.io/NothTune/">
+<link rel="alternate" hreflang="en" href="https://qrenyx.github.io/NothTune/">
+<link rel="alternate" hreflang="ru" href="https://qrenyx.github.io/NothTune/ru.html">
+<meta property="og:locale" content="en_US">
+<meta name="description" content="NothTune is a local music player for Windows, macOS and Linux. Your library stays on your disk, and the interface follows the Nothing spirit: OLED black, a red accent and a dot-matrix typeface.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NothTune — музыка без облака">
-<meta property="og:description" content="Локальный музыкальный плеер для компьютера. Ваша библиотека, ваш диск, ваш плейлист.">
+<meta property="og:title" content="NothTune — music without the cloud">
+<meta property="og:description" content="A local music player for your computer. Your library, your disk, your playlist.">
 <meta property="og:image" content="assets/library-playlist.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="github-repo" content="https://github.com/qrenyx/NothTune">
@@ -18,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
-<title>NothTune — локальный музыкальный плеер</title>
+<title>NothTune — local music player</title>
 <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -152,6 +156,13 @@
     cursor: pointer; text-decoration: none; transition: .2s ease;
   }
   .icon-btn:hover { color: var(--text); border-color: var(--line-strong); background: var(--panel); }
+  .lang-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 30px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+    color: var(--muted); text-decoration: none;
+    font: 700 10px var(--font-mono); letter-spacing: .08em; transition: .2s ease;
+  }
+  .lang-btn:hover { color: var(--text); border-color: var(--red); }
   .menu-btn { display: none; }
 
   /* ---------- hero ---------- */
@@ -580,29 +591,30 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Перейти к содержимому</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head" id="top">
   <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="NothTune — на главную">
+    <a class="brand" href="#top" aria-label="NothTune — home">
       <img src="assets/icon.png" width="28" height="28" alt="">
       <span class="brand-name">NothTune</span>
       <span class="ver">1.5.3</span>
     </a>
-    <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#features">Возможности</a>
-      <a href="#ui">Интерфейс</a>
-      <a href="#install">Установка</a>
-      <a href="#privacy">Приватность</a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#ui">Interface</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
     </nav>
     <div class="head-actions">
-      <a class="icon-btn" data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener" aria-label="NothTune на GitHub" title="GitHub">
+      <a class="icon-btn" data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener" aria-label="NothTune on GitHub" title="GitHub">
         <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
       </a>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить тему" title="Сменить тему">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="ic" id="themeIcon" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <a class="lang-btn" href="ru.html" hreflang="ru" lang="ru" aria-label="Русская версия" title="Русская версия">RU</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
     </div>
@@ -612,37 +624,37 @@
 <main id="main">
   <section class="hero">
     <div class="wrap hero-copy">
-      <p class="eyebrow">Локальный плеер · версия 1.5.3</p>
-      <h1>Музыка.<br><span class="red">Без облака.</span></h1>
-      <p class="lead">NothTune — плеер для Windows, macOS и Linux. Библиотека живёт на вашем диске, а интерфейс сделан в духе Nothing: OLED-чёрный, красный акцент и точечный шрифт.</p>
+      <p class="eyebrow">Local player · version 1.5.3</p>
+      <h1>Music.<br><span class="red">No cloud.</span></h1>
+      <p class="lead">NothTune is a music player for Windows, macOS and Linux. Your library lives on your disk, and the interface is built in the spirit of Nothing: OLED black, a red accent and a dot-matrix typeface.</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="downloadBtn" data-repo="/releases/latest" href="https://github.com/qrenyx/NothTune/releases/latest" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
-          <span id="downloadLabel">Скачать NothTune</span>
+          <span id="downloadLabel">Download NothTune</span>
         </a>
         <a class="btn" data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
-          Смотреть на GitHub
+          View on GitHub
         </a>
       </div>
       <ul class="meta-row">
         <li>Windows</li>
         <li>macOS</li>
         <li>Linux</li>
-        <li>Бесплатно</li>
+        <li>Free</li>
         <li>MIT</li>
       </ul>
     </div>
     <div class="wrap hero-shot">
       <div class="hero-frame">
-        <img src="assets/library-playlist.jpg" width="1869" height="1079" alt="Плейлист 1 в NothTune: 350 треков, обложки альбомов, панель Now Playing и текст песни" fetchpriority="high" decoding="async">
+        <img src="assets/library-playlist.jpg" width="1869" height="1079" alt="Playlist 1 in NothTune: 350 tracks, album covers, the Now Playing panel and lyrics" fetchpriority="high" decoding="async">
       </div>
       <div class="float tl" aria-hidden="true">
         <span class="pulse"></span>
-        <span><b>Умное перемешивание</b>без повторов внутри круга</span>
+        <span><b>Smart shuffle</b>no repeats within a round</span>
       </div>
       <div class="float br" aria-hidden="true">
-        <span><b>350 треков · 19 ч 59 мин</b>плейлист «Плейлист 1»</span>
+        <span><b>350 tracks · 19 h 59 min</b>playlist “Playlist 1”</span>
       </div>
     </div>
   </section>
@@ -650,151 +662,151 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
-        <span>Локальная библиотека</span><i></i><span>Умное перемешивание</span><i></i><span>Тексты песен</span><i></i><span>Эквалайзер</span><i></i><span>Полноэкранный режим</span><i></i><span>Spotify-пульт</span><i></i><span>RU / EN / BY</span><i></i><span>Тёмная и светлая темы</span><i></i><span>Без подписки</span><i></i>
+        <span>Local library</span><i></i><span>Smart shuffle</span><i></i><span>Lyrics</span><i></i><span>Equalizer</span><i></i><span>Fullscreen</span><i></i><span>Spotify remote</span><i></i><span>EN / RU / BY</span><i></i><span>Dark &amp; light themes</span><i></i><span>No subscription</span><i></i>
       </div>
       <div class="marquee-group">
-        <span>Локальная библиотека</span><i></i><span>Умное перемешивание</span><i></i><span>Тексты песен</span><i></i><span>Эквалайзер</span><i></i><span>Полноэкранный режим</span><i></i><span>Spotify-пульт</span><i></i><span>RU / EN / BY</span><i></i><span>Тёмная и светлая темы</span><i></i><span>Без подписки</span><i></i>
+        <span>Local library</span><i></i><span>Smart shuffle</span><i></i><span>Lyrics</span><i></i><span>Equalizer</span><i></i><span>Fullscreen</span><i></i><span>Spotify remote</span><i></i><span>EN / RU / BY</span><i></i><span>Dark &amp; light themes</span><i></i><span>No subscription</span><i></i>
       </div>
     </div>
   </div>
 
   <section class="section wrap" id="features">
     <div class="sec-head reveal">
-      <p class="eyebrow">01 / Возможности</p>
-      <h2>Сделано для своей музыки</h2>
-      <p>Без аккаунта, подписки и облачной библиотеки. Только файлы, которые уже есть у вас на компьютере.</p>
+      <p class="eyebrow">01 / Features</p>
+      <h2>Made for your own music</h2>
+      <p>No account, subscription or cloud library. Just the files already on your computer.</p>
     </div>
     <div class="whatsnew reveal">
       <span class="wn-tag">NEW · 1.5.3</span>
-      <p><b>Беларусский интерфейс</b>, защита от зависаний панели трека и ускоренная работа с текстами песен.</p>
-      <a class="more" data-repo="/releases/tag/v1.5.3" href="https://github.com/qrenyx/NothTune/releases/tag/v1.5.3" target="_blank" rel="noopener">Что нового</a>
+      <p><b>Belarusian interface</b>, track panel crash protection and faster lyrics.</p>
+      <a class="more" data-repo="/releases/tag/v1.5.3" href="https://github.com/qrenyx/NothTune/releases/tag/v1.5.3" target="_blank" rel="noopener">What’s new</a>
     </div>
     <div class="features">
       <article class="feature reveal" style="--i:0">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></div>
-        <h3>Локальная библиотека</h3>
-        <p>Папка с музыкой читается прямо с диска. Файлы не копируются и никуда не загружаются.</p>
+        <h3>Local library</h3>
+        <p>Your music folder is read straight from disk. Files are never copied or uploaded.</p>
       </article>
       <article class="feature reveal" style="--i:1">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg></div>
-        <h3>Умное перемешивание</h3>
-        <p>Каждый трек играет один раз за круг. Недавние не попадают в начало нового, а память сохраняется между запусками.</p>
+        <h3>Smart shuffle</h3>
+        <p>Every track plays once per round. Recent tracks stay out of the start of the next round, and memory persists between launches.</p>
       </article>
       <article class="feature reveal" style="--i:2">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-disc"/></svg></div>
-        <h3>Nothing-дизайн</h3>
-        <p>OLED-чёрный, красный акцент, Handjet и Space Grotesk. Точечные обложки, тёмная и светлая темы.</p>
+        <h3>Nothing design</h3>
+        <p>OLED black, red accent, Handjet and Space Grotesk. Dot-matrix covers, dark and light themes.</p>
       </article>
       <article class="feature reveal" style="--i:0">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-eq"/></svg></div>
-        <h3>Эквалайзер и визуализатор</h3>
-        <p>Пять полос с пресетами, живой переливающийся фон под музыку и визуализация в панели плеера.</p>
+        <h3>Equalizer &amp; visualizer</h3>
+        <p>Five bands with presets, a living background that flows with the music, and a visualizer in the player panel.</p>
       </article>
       <article class="feature reveal" style="--i:1">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></div>
-        <h3>Полноэкранный режим</h3>
-        <p>Обложка квадратом или вращающимся винилом, градиент из обложки и плашка следующего трека.</p>
+        <h3>Fullscreen mode</h3>
+        <p>Cover as a square or a spinning vinyl, a gradient from the cover, and a next-track card.</p>
       </article>
       <article class="feature reveal" style="--i:2">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-spotify"/></svg></div>
-        <h3>Spotify-пульт</h3>
-        <p>Музыка играет в Spotify, а NothTune показывает библиотеку и управляет воспроизведением. Нужен Premium.</p>
+        <h3>Spotify remote</h3>
+        <p>Music plays in Spotify while NothTune shows your library and controls playback. Premium required.</p>
       </article>
       <article class="feature reveal" style="--i:0">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-lyrics"/></svg></div>
-        <h3>Тексты песен</h3>
-        <p>Подсветка текущей строки, перемотка по клику, LRCLIB, файлы .lrc и теги. Текст виден и в полноэкранном режиме.</p>
+        <h3>Lyrics</h3>
+        <p>Current line highlighting, click-to-seek, LRCLIB, .lrc files and tags. Lyrics are visible in fullscreen too.</p>
       </article>
       <article class="feature reveal" style="--i:1">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg></div>
-        <h3>Плейлисты и очередь</h3>
-        <p>Плейлисты, умная очередь и выделение нескольких треков — можно сразу добавить всё в плейлист.</p>
+        <h3>Playlists &amp; queue</h3>
+        <p>Playlists, smart queue and multi-select — add everything to a playlist at once.</p>
       </article>
       <article class="feature reveal" style="--i:2">
         <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
-        <h3>Три языка</h3>
-        <p>Русский, English и беларуская. Язык по умолчанию берётся из системы, окончания числительных подстраиваются сами.</p>
+        <h3>Three languages</h3>
+        <p>English, Russian and Belarusian. The default language follows your system, and plural endings adapt automatically.</p>
       </article>
     </div>
   </section>
 
   <section class="section wrap" id="ui">
     <div class="sec-head reveal">
-      <p class="eyebrow">02 / Интерфейс</p>
-      <h2>Лучше всего тебя знаешь только ты.</h2>
-      <p>Красивый и кастомизируемый интерфейс: темы, акцентные цвета, шрифты, размер обложек и панель трека. Текст песни виден и в полноэкранном режиме.</p>
+      <p class="eyebrow">02 / Interface</p>
+      <h2>No one knows you better than you.</h2>
+      <p>A beautiful, customizable interface: themes, accent colors, fonts, cover size and the track panel. Lyrics are visible in fullscreen too.</p>
     </div>
     <div class="shots">
       <figure class="shot reveal" style="--i:0">
-        <a href="assets/stats.jpg" data-zoom data-alt="Статистика NothTune: часы прослушивания, график и топ исполнителей">
+        <a href="assets/stats.jpg" data-zoom data-alt="NothTune statistics: listening hours, chart and top artists">
           <div class="shot-frame">
-            <img src="assets/stats.jpg" width="1870" height="1077" alt="Экран статистики: 108 ч 5 мин прослушивания, 1989 воспроизведений, график за 14 дней и топ исполнителей" loading="lazy" decoding="async">
-            <span class="zoom">Увеличить</span>
+            <img src="assets/stats.jpg" width="1870" height="1077" alt="Statistics screen: 108 h 5 min listened, 1,989 plays, a 14-day chart and top artists" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
           </div>
         </a>
-        <figcaption><span class="num">01</span><span><b>Статистика.</b> Часы прослушивания, график по дням и топ исполнителей.</span></figcaption>
+        <figcaption><span class="num">01</span><span><b>Statistics.</b> Listening hours, daily chart and top artists.</span></figcaption>
       </figure>
       <figure class="shot reveal" style="--i:1">
-        <a href="assets/fullscreen-kiss.jpg" data-zoom data-alt="Полноэкранный режим NothTune: Kiss of Death и текст песни">
+        <a href="assets/fullscreen-kiss.jpg" data-zoom data-alt="NothTune fullscreen: Kiss of Death and lyrics">
           <div class="shot-frame">
-            <img src="assets/fullscreen-kiss.jpg" width="1919" height="1079" alt="Полноэкранный режим: обложка Kiss of Death, подсвеченная строка текста и управление" loading="lazy" decoding="async">
-            <span class="zoom">Увеличить</span>
+            <img src="assets/fullscreen-kiss.jpg" width="1919" height="1079" alt="Fullscreen mode: Kiss of Death cover, highlighted lyric line and controls" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
           </div>
         </a>
-        <figcaption><span class="num">02</span><span><b>Полный экран.</b> Обложка, подсвеченная строка текста и управление без лишнего.</span></figcaption>
+        <figcaption><span class="num">02</span><span><b>Fullscreen.</b> Cover, highlighted lyric line and nothing extra.</span></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="section wrap" id="install">
     <div class="sec-head reveal">
-      <p class="eyebrow">03 / Установка</p>
-      <h2>Запуск за пару минут</h2>
-      <p>Готовый установщик или запуск из исходников. Для работы не нужен аккаунт и интернет — только для первой загрузки зависимостей.</p>
+      <p class="eyebrow">03 / Install</p>
+      <h2>Up and running in minutes</h2>
+      <p>A ready-made installer or running from source. No account or internet needed — only for the first dependency download.</p>
     </div>
     <div class="install-grid">
       <div class="install-card reveal" style="--i:0">
-        <span class="tag">Быстрый способ</span>
-        <h3>Готовый установщик</h3>
-        <p>Скачайте сборку из GitHub Releases. Windows — установщик и portable-версия, macOS — DMG, Linux — AppImage и deb.</p>
+        <span class="tag">Quick start</span>
+        <h3>Ready installer</h3>
+        <p>Download a build from GitHub Releases. Windows — installer and portable, macOS — DMG, Linux — AppImage and deb.</p>
         <div class="os-list">
           <a class="os" data-os="win" data-repo="/releases/latest" href="https://github.com/qrenyx/NothTune/releases/latest" target="_blank" rel="noopener">
             <svg class="ic" aria-hidden="true"><use href="#i-windows"/></svg>
-            <span><b>Windows</b><small>.exe · установщик или portable</small></span>
+            <span><b>Windows</b><small>.exe · installer or portable</small></span>
             <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
           <a class="os" data-os="mac" data-repo="/releases/latest" href="https://github.com/qrenyx/NothTune/releases/latest" target="_blank" rel="noopener">
             <svg class="ic" aria-hidden="true"><use href="#i-apple"/></svg>
-            <span><b>macOS</b><small>.dmg · собирается на Mac</small></span>
+            <span><b>macOS</b><small>.dmg · build on a Mac</small></span>
             <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
           <a class="os" data-os="linux" data-repo="/releases/latest" href="https://github.com/qrenyx/NothTune/releases/latest" target="_blank" rel="noopener">
             <svg class="ic" aria-hidden="true"><use href="#i-linux"/></svg>
-            <span><b>Linux</b><small>.AppImage и .deb</small></span>
+            <span><b>Linux</b><small>.AppImage and .deb</small></span>
             <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
-        <p class="note">Если готовой сборки для вашей ОС ещё нет — соберите её сами: <code>build-installer-windows.bat</code> для Windows, <code>npm run dist:mac</code> или <code>npm run dist:linux</code>.</p>
+        <p class="note">If there is no build for your OS yet, build it yourself: <code>build-installer-windows.bat</code> for Windows, <code>npm run dist:mac</code> or <code>npm run dist:linux</code>.</p>
       </div>
       <div class="install-card reveal" style="--i:1">
-        <span class="tag">Из исходников</span>
-        <h3>Без установщика</h3>
-        <p>Нужен только Node.js LTS. При первом запуске скачаются зависимости — это займёт минуту-другую.</p>
+        <span class="tag">From source</span>
+        <h3>No installer</h3>
+        <p>You only need Node.js LTS. On first launch, dependencies are downloaded — it takes a minute or two.</p>
         <ol class="steps">
           <li>
-            <b>Установите Node.js LTS</b>
-            <p>Скачайте с <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--text)">nodejs.org</a> и установите как обычную программу.</p>
+            <b>Install Node.js LTS</b>
+            <p>Download it from <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--text)">nodejs.org</a> and install it like any other app.</p>
           </li>
           <li>
-            <b>Запустите скрипт</b>
+            <b>Run the script</b>
             <p>Windows:</p>
-            <div class="code"><code>run-windows.bat</code><button class="copy" type="button" data-copy="run-windows.bat" aria-label="Скопировать команду"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="code"><code>run-windows.bat</code><button class="copy" type="button" data-copy="run-windows.bat" aria-label="Copy command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <p style="margin-top:8px">macOS / Linux:</p>
-            <div class="code"><code>./run-mac-linux.sh</code><button class="copy" type="button" data-copy="./run-mac-linux.sh" aria-label="Скопировать команду"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="code"><code>./run-mac-linux.sh</code><button class="copy" type="button" data-copy="./run-mac-linux.sh" aria-label="Copy command"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
           </li>
           <li>
-            <b>Или откройте index.html</b>
-            <p>Весь плеер — один HTML-файл. Его можно открыть двойным кликом в Chrome или Edge, без установки.</p>
+            <b>Or open index.html</b>
+            <p>The whole player is a single HTML file. Open it in Chrome or Edge — no installation required.</p>
           </li>
         </ol>
       </div>
@@ -803,15 +815,15 @@
 
   <section class="section wrap" id="privacy">
     <div class="privacy-card reveal">
-      <div class="big">100%<small>локально</small></div>
+      <div class="big">100%<small>local</small></div>
       <div class="privacy-copy">
-        <p class="eyebrow">04 / Приватность</p>
-        <h2>Ваша библиотека остаётся вашей.</h2>
-        <p>NothTune не требует аккаунта, не собирает статистику и не отправляет названия треков. В интернет уходят только запросы, которые вы включаете сами: фото исполнителей из Deezer и TheAudioDB и управление Spotify.</p>
+        <p class="eyebrow">04 / Privacy</p>
+        <h2>Your library stays yours.</h2>
+        <p>NothTune needs no account, collects no statistics and never sends track titles. The only network requests are the ones you enable: artist photos from Deezer and TheAudioDB, and Spotify control.</p>
         <ul class="checklist">
-          <li>Файлы читаются с диска</li>
-          <li>Нет аккаунта и телеметрии</li>
-          <li>Сеть — только по вашему выбору</li>
+          <li>Files are read from disk</li>
+          <li>No account or telemetry</li>
+          <li>Network only by your choice</li>
         </ul>
       </div>
     </div>
@@ -819,20 +831,20 @@
 
   <section class="final">
     <div class="wrap">
-      <h2>Ваша музыка ждёт.</h2>
-      <p>Соберите библиотеку, которая всегда с вами — даже без интернета.</p>
+      <h2>Your music is waiting.</h2>
+      <p>Build a library that is always with you — even offline.</p>
       <div class="cta-row">
         <a class="btn btn-primary" data-repo="/releases/latest" href="https://github.com/qrenyx/NothTune/releases/latest" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
-          Скачать NothTune
+          Download NothTune
         </a>
         <a class="btn" data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
-          Открыть исходники
+          Open source
         </a>
       </div>
       <ul class="meta-row">
-        <li>Версия 1.5.3</li>
+        <li>Version 1.5.3</li>
         <li>Windows · macOS · Linux</li>
         <li>MIT</li>
       </ul>
@@ -844,43 +856,43 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#top" aria-label="NothTune — наверх">
+        <a class="brand" href="#top" aria-label="NothTune — back to top">
           <img src="assets/icon.png" width="28" height="28" alt="">
           <span class="brand-name">NothTune</span>
         </a>
-        <p>Локальный музыкальный плеер для компьютера. Чёрный экран, красная точка и ваша музыка — без облака.</p>
-        <p class="maker">Разработчик: qrenyx и <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
+        <p>A local music player for your computer. Black screen, red dot and your music — no cloud.</p>
+        <p class="maker">Developer: qrenyx and <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a></p>
       </div>
       <div class="foot-col">
-        <h4>Продукт</h4>
-        <a href="#features">Возможности</a>
-        <a href="#ui">Интерфейс</a>
-        <a href="#install">Установка</a>
-        <a href="#privacy">Приватность</a>
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#ui">Interface</a>
+        <a href="#install">Install</a>
+        <a href="#privacy">Privacy</a>
       </div>
       <div class="foot-col">
-        <h4>Проект</h4>
+        <h4>Project</h4>
         <a data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener">GitHub</a>
         <a data-repo="/releases" href="https://github.com/qrenyx/NothTune/releases" target="_blank" rel="noopener">Releases</a>
         <a data-repo="/issues" href="https://github.com/qrenyx/NothTune/issues" target="_blank" rel="noopener">Issues</a>
         <a data-repo="/blob/main/README.md" href="https://github.com/qrenyx/NothTune/blob/main/README.md" target="_blank" rel="noopener">README</a>
       </div>
       <div class="foot-col">
-        <h4>Документы</h4>
-        <a data-repo="/blob/main/LICENSE" href="https://github.com/qrenyx/NothTune/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>
+        <h4>Docs</h4>
+        <a data-repo="/blob/main/LICENSE" href="https://github.com/qrenyx/NothTune/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
         <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>
         <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify for Developers</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> NothTune · 1.5.3 · MIT</span>
-      <span class="disclaimer">Не связан с Nothing Technology Limited. Nothing — товарный знак соответствующего правообладателя.</span>
+      <span class="disclaimer">Not affiliated with Nothing Technology Limited. Nothing is a trademark of its respective owner.</span>
     </div>
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Просмотр скриншота">
-  <button class="lb-close" id="lbClose" type="button" aria-label="Закрыть">
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">
     <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
   </button>
   <img id="lbImg" alt="">
@@ -915,7 +927,7 @@
     var ua = navigator.userAgent || '';
     var os = /Windows/i.test(ua) ? 'win' : /Macintosh|Mac OS X/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : '';
     var names = { win: 'Windows', mac: 'macOS', linux: 'Linux' };
-    if (os && label) label.textContent = 'Скачать для ' + names[os];
+    if (os && label) label.textContent = 'Download for ' + names[os];
     var detected = document.querySelector('.os[data-os="' + os + '"]');
     if (detected) detected.classList.add('is-detected');
 
@@ -926,8 +938,8 @@
     function syncTheme() {
       var dark = root.dataset.theme !== 'light';
       themeIcon.innerHTML = '<use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/>';
-      themeBtn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-      themeBtn.title = dark ? 'Светлая тема' : 'Тёмная тема';
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.title = dark ? 'Light theme' : 'Dark theme';
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = dark ? '#000000' : '#f2f2ef';
     }
@@ -950,7 +962,7 @@
     function setMenu(open) {
       nav.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menuBtn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#' + (open ? 'i-close' : 'i-menu') + '"/></svg>';
     }
     menuBtn.addEventListener('click', function (e) {
@@ -1032,7 +1044,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows, macOS, Linux",
   "softwareVersion": "1.5.3",
-  "description": "Локальный музыкальный плеер для компьютера в стиле Nothing: OLED-чёрный интерфейс, красный акцент, точечный шрифт, умное перемешивание и эквалайзер.",
+  "description": "A local music player for your computer in the Nothing style: OLED black interface, red accent, dot-matrix typeface, smart shuffle and equalizer.",
   "license": "https://opensource.org/license/mit/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "screenshot": "assets/library-playlist.jpg"
