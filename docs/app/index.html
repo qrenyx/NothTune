@@ -1,201 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="application-name" content="NothTune">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="NothTune Mobile — локальный музыкальный плеер для телефона. Работает офлайн, с текстами песен и фото исполнителей.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NothTune">
-<meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<script>
-/* Тема до первой отрисовки, чтобы не было вспышки светлого фона. */
-(function () {
-  try {
-    var s = JSON.parse(localStorage.getItem('nt.settings') || '{}');
-    var th = s.theme || 'dark';
-    var dark = th === 'dark' || (th === 'auto' && (!window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches));
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    if (/^#[0-9a-f]{6}$/i.test(s.accent || '')) document.documentElement.style.setProperty('--accent', s.accent);
-  } catch (e) {}
-})();
-</script>
-<link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./styles.css">
-<title>NothTune — музыкальный плеер</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NothTune Mobile — moved</title>
+<link rel="canonical" href="https://qrenyx.github.io/NothTune-Mobile/app/">
+<meta http-equiv="refresh" content="0; url=https://qrenyx.github.io/NothTune-Mobile/app/">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #9b9b95; }
+  body { display: grid; place-items: center; padding: 24px; font: 400 14px/1.6 "Space Mono", ui-monospace, Consolas, monospace; text-align: center; }
+  p { margin: 0; }
+  a { color: #fff; text-decoration: none; border-bottom: 1px solid #d71921; }
+  a:hover { color: #d71921; }
+  b { display: block; margin-bottom: 12px; color: #fff; font: 800 22px/1 "DotMatrix", "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+</style>
 </head>
 <body>
-<noscript><div style="padding:24px;font:14px/1.5 sans-serif;color:#eee;background:#050506">Для работы NothTune нужен JavaScript.</div></noscript>
-<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.1v13.8L19.2 12z" fill="currentColor"/></symbol>
- <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.8 5h3.8v14H6.8zM13.4 5h3.8v14h-3.8z" fill="currentColor"/></symbol>
- <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5.5 5h2.3v14H5.5zM20 5v14L9.2 12z" fill="currentColor"/></symbol>
- <symbol id="i-next" viewBox="0 0 24 24"><path d="M16.2 5h2.3v14h-2.3zM4 5v14l10.8-7z" fill="currentColor"/></symbol>
- <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.4c3.1 0 4.3 2 5.6 5s2.5 5 5.6 5H21M3 17h3.4c1.5 0 2.5-.6 3.3-1.5M21 7h-3.4c-1.4 0-2.4.6-3.2 1.4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20.5 20.5l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
- <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
- <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
- <symbol id="i-artists" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.6-4 3.9-6 7.5-6s6.9 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
- <symbol id="i-playlists" viewBox="0 0 24 24"><path d="M4 6h10M4 11h10M4 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17 14v6l4-3z" fill="currentColor"/></symbol>
- <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h13M4 11h13M4 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15 14.5v6l5-3z" fill="currentColor"/></symbol>
- <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
- <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v6M9 14h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><path d="M21 16l-5-5-8 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
- <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.4c3 3 3 14.2 0 17.2M12 3.4c-3 3-3 14.2 0 17.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
- <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></symbol>
- <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 6h14M5 11h10M5 16h12M5 21h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
- <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
- <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
- <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></symbol>
- <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
-<div class="app" id="app">
- <header class="topbar">
-  <div class="brand"><i class="orb"></i><span>NOTHTUNE</span><small>mobile</small></div>
-  <div class="top-actions">
-   <button class="iconbtn" id="btnSearch" aria-label="Поиск"><svg class="i"><use href="#i-search"/></svg></button>
-   <button class="iconbtn" id="btnMenu" aria-label="Меню"><svg class="i"><use href="#i-more"/></svg></button>
-  </div>
- </header>
-
- <main class="main" id="main">
-  <div class="view" id="view" role="main"></div>
- </main>
-
- <div class="mini" id="mini" hidden>
-  <div class="mini-bar"><i id="miniProgress"></i></div>
-  <button class="mini-art" id="miniArt" aria-label="Открыть плеер"><img id="miniCover" alt=""><span class="mini-art-fallback" id="miniFallback"></span></button>
-  <button class="mini-text" id="miniText">
-   <b id="miniTitle">Ничего не играет</b>
-   <span id="miniArtist">Выберите трек</span>
-  </button>
-  <button class="iconbtn mini-btn" id="miniPlay" aria-label="Играть"><svg class="i"><use href="#i-play"/></svg></button>
-  <button class="iconbtn mini-btn" id="miniNext" aria-label="Следующий трек"><svg class="i"><use href="#i-next"/></svg></button>
- </div>
-
- <nav class="tabbar" id="tabbar" aria-label="Основная навигация">
-  <button data-tab="library" class="on"><svg class="i"><use href="#i-music"/></svg><span>Музыка</span></button>
-  <button data-tab="artists"><svg class="i"><use href="#i-artists"/></svg><span>Исполнители</span></button>
-  <button data-tab="playlists"><svg class="i"><use href="#i-playlists"/></svg><span>Плейлисты</span></button>
-  <button data-tab="settings"><svg class="i"><use href="#i-settings"/></svg><span>Настройки</span></button>
- </nav>
-</div>
-
-<div class="selbar" id="selbar" hidden></div>
-
-<section class="player" id="player" aria-hidden="true" aria-label="Плеер">
- <div class="player-bg" id="playerBg">
-  <div class="bgl on"><i class="fb b1"></i><i class="fb b2"></i><i class="fb b3"></i><i class="fb b4"></i></div>
-  <div class="bgl"><i class="fb b1"></i><i class="fb b2"></i><i class="fb b3"></i><i class="fb b4"></i></div>
-  <div class="bgl"><i class="fb b1"></i><i class="fb b2"></i><i class="fb b3"></i><i class="fb b4"></i></div>
- </div>
- <div class="player-veil"></div>
- <canvas class="player-viz" id="playerViz" aria-hidden="true"></canvas>
- <header class="player-top">
-  <button class="iconbtn on-dark" id="playerClose" aria-label="Свернуть плеер"><svg class="i"><use href="#i-down"/></svg></button>
-  <div class="player-context" id="playerCtx">Сейчас играет</div>
-  <button class="iconbtn on-dark" id="playerQueue" aria-label="Очередь"><svg class="i"><use href="#i-queue"/></svg></button>
- </header>
- <div class="player-main">
-  <div class="player-artwrap">
-  <div class="player-art" id="playerArt">
-   <img id="playerCover" alt="">
-   <div class="player-art-fallback" id="playerFallback"><svg class="i"><use href="#i-music"/></svg></div>
-  </div>
-  </div>
-  <div class="player-lyrics" id="playerLyrics" aria-hidden="true"><div class="pl-track" id="playerLyricsTrack"></div></div>
-  <div class="player-card" id="playerCard">
-  <div class="player-meta">
-   <div class="player-titleline">
-    <h1 id="playerTitle">Ничего не играет</h1>
-    <button class="iconbtn on-dark" id="playerMore" aria-label="Действия с треком"><svg class="i"><use href="#i-more"/></svg></button>
-   </div>
-   <button class="player-artist" id="playerArtist">Выберите трек</button>
-   <div class="player-album" id="playerAlbum"></div>
-  </div>
-  <div class="player-seek">
-   <input class="range" type="range" id="playerSeek" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
-   <div class="times"><span id="playerCur">0:00</span><span id="playerDur">0:00</span></div>
-  </div>
-  <div class="player-controls">
-   <button class="iconbtn on-dark ctl" id="playerShuffle" aria-label="Перемешать"><svg class="i"><use href="#i-shuffle"/></svg></button>
-   <button class="iconbtn on-dark ctl big" id="playerPrev" aria-label="Предыдущий трек"><svg class="i"><use href="#i-prev"/></svg></button>
-   <button class="playbtn" id="playerPlay" aria-label="Играть"><svg class="i"><use href="#i-play"/></svg></button>
-   <button class="iconbtn on-dark ctl big" id="playerNext" aria-label="Следующий трек"><svg class="i"><use href="#i-next"/></svg></button>
-   <button class="iconbtn on-dark ctl rep" id="playerRepeat" aria-label="Повтор"><svg class="i"><use href="#i-repeat"/></svg><b>1</b></button>
-  </div>
-  </div>
-  <div class="player-tools">
-   <button class="tool" id="playerLyricsBtn"><svg class="i"><use href="#i-lyrics"/></svg><span>Текст</span></button>
-   <button class="tool" id="playerInfoBtn"><svg class="i"><use href="#i-info"/></svg><span>Об исполнителе</span></button>
-   <button class="tool" id="playerQueueBtn"><svg class="i"><use href="#i-queue"/></svg><span>Очередь</span></button>
-  </div>
- </div>
-</section>
-
-<section class="searchview" id="searchView" aria-hidden="true" aria-label="Поиск">
- <header class="search-head">
-  <button class="iconbtn" id="searchBack" aria-label="Назад"><svg class="i"><use href="#i-left"/></svg></button>
-  <label class="search-field"><svg class="i"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Треки, исполнители, альбомы" autocomplete="off" enterkeyhint="search"></label>
-  <button class="iconbtn" id="searchClear" aria-label="Очистить"><svg class="i"><use href="#i-x"/></svg></button>
- </header>
- <div class="search-body" id="searchResults"></div>
-</section>
-
-<div class="scrim" id="scrim" hidden></div>
-<section class="sheet" id="sheet" aria-hidden="true" aria-label="Панель">
- <div class="sheet-grip"></div>
- <header class="sheet-head"><b id="sheetTitle"></b><button class="iconbtn" id="sheetClose" aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></header>
- <div class="sheet-body" id="sheetBody"></div>
-</section>
-
-<div class="modal" id="modal" hidden><form class="dialog" id="dialog"></form></div>
-
-<div class="import" id="import" hidden>
- <div class="import-card">
-  <div class="import-head"><b>Добавляю музыку</b><span id="importCount"></span></div>
-  <div class="progress"><i id="importBar"></i></div>
-  <p id="importStatus">Подготовка…</p>
-  <div class="import-foot"><span id="importHint">Файлы сохранятся в памяти приложения</span><button class="btn ghost" id="importCancel" type="button">Отмена</button></div>
- </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<input type="file" id="fFolder" webkitdirectory directory multiple hidden>
-<input type="file" id="fFiles" accept="audio/*,.mp3,.flac,.m4a,.aac,.ogg,.oga,.opus,.wav,.weba" multiple hidden>
-<input type="file" id="fLrc" accept=".lrc,.txt,text/plain" hidden>
-<input type="file" id="fPhoto" accept="image/*" hidden>
-
-<script src="./core.js"></script>
-<script src="./js/state.js"></script>
-<script src="./js/db.js"></script>
-<script src="./js/tags.js"></script>
-<script src="./js/api.js"></script>
-<script src="./js/library.js"></script>
-<script src="./js/player.js"></script>
-<script src="./js/ui.js"></script>
-<script src="./js/main.js"></script>
-<script src="./js/native.js"></script>
+<p><b>NothTune Mobile</b>The web app has moved to <a href="https://qrenyx.github.io/NothTune-Mobile/app/">qrenyx.github.io/NothTune-Mobile/app</a>.</p>
+<script>location.replace("https://qrenyx.github.io/NothTune-Mobile/app/");</script>
 </body>
 </html>

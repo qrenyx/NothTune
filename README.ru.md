@@ -7,6 +7,7 @@
 Разработчик: **qrenyx**, [Claude Code](https://claude.com/claude-code) и [DeepSeek](https://www.deepseek.com/).
 
 Сайт: **https://qrenyx.github.io/NothTune/**
+Мобильная версия: **https://qrenyx.github.io/NothTune-Mobile/**
 
 Локальный плеер: библиотека хранится на вашем компьютере, ничего не отправляется в интернет.
 
@@ -24,7 +25,7 @@
 
 Сайт уже опубликован: **https://qrenyx.github.io/NothTune/**
 
-Готовые лендинги лежат в `docs/` и отдаются через GitHub Pages (ветка `main`, папка `/docs`): десктопная версия — `index.html` / `ru.html`, мобильная — `mobile.html` / `mobile-ru.html`. PWA-сборка находится в `docs/app/`, APK — в `docs/downloads/`, скриншоты — в `docs/assets/mobile/`.
+Готовый лендинг десктопной версии лежит в `docs/` и отдаётся через GitHub Pages (ветка `main`, папка `/docs`). Мобильное приложение и его лендинг находятся в отдельном репозитории: [qrenyx/NothTune-Mobile](https://github.com/qrenyx/NothTune-Mobile) → [qrenyx.github.io/NothTune-Mobile](https://qrenyx.github.io/NothTune-Mobile/).
 Если будете публиковать форк:
 
 1. Загрузите проект в репозиторий на GitHub.
@@ -39,7 +40,7 @@
 <meta name="github-repo" content="https://github.com/username/repo">
 ```
 
-Скриншоты лежат в `docs/assets/` и `docs/assets/mobile/`.
+Скриншоты десктопной версии лежат в `docs/assets/`.
 
 ## Быстрый запуск (Windows, macOS, Linux)
 
