@@ -6,7 +6,7 @@ English | [Русский](README.ru.md)
 
 **Website:** https://qrenyx.github.io/NothTune/
 
-Developer: **qrenyx** and [Claude Code](https://claude.com/claude-code).
+Developer: **qrenyx**, [Claude Code](https://claude.com/claude-code) and [DeepSeek](https://www.deepseek.com/).
 
 NothTune is a local music player: your library stays on your computer, and nothing is uploaded to the cloud.
 
@@ -24,7 +24,7 @@ NothTune is a local music player: your library stays on your computer, and nothi
 
 The site is live at **https://qrenyx.github.io/NothTune/**.
 
-The landing page lives in `docs/` and is served by GitHub Pages from the `main` branch, `/docs` folder.
+The landing pages live in `docs/` and are served by GitHub Pages from the `main` branch, `/docs` folder: desktop in `index.html` / `ru.html`, mobile in `mobile.html` / `mobile-ru.html`. The PWA build is in `docs/app/`, the APK in `docs/downloads/`, and the mobile screenshots in `docs/assets/mobile/`.
 To publish a fork:
 
 1. Push the project to a GitHub repository.

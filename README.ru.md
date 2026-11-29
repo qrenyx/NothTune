@@ -4,7 +4,7 @@
 
 [English](README.md) | Русский
 
-Разработчик: **qrenyx** и [Claude Code](https://claude.com/claude-code).
+Разработчик: **qrenyx**, [Claude Code](https://claude.com/claude-code) и [DeepSeek](https://www.deepseek.com/).
 
 Сайт: **https://qrenyx.github.io/NothTune/**
 
@@ -24,7 +24,7 @@
 
 Сайт уже опубликован: **https://qrenyx.github.io/NothTune/**
 
-Готовый лендинг лежит в `docs/` и отдаётся через GitHub Pages (ветка `main`, папка `/docs`).
+Готовые лендинги лежат в `docs/` и отдаются через GitHub Pages (ветка `main`, папка `/docs`): десктопная версия — `index.html` / `ru.html`, мобильная — `mobile.html` / `mobile-ru.html`. PWA-сборка находится в `docs/app/`, APK — в `docs/downloads/`, скриншоты — в `docs/assets/mobile/`.
 Если будете публиковать форк:
 
 1. Загрузите проект в репозиторий на GitHub.
@@ -39,7 +39,7 @@
 <meta name="github-repo" content="https://github.com/username/repo">
 ```
 
-Скриншоты на странице демонстрационные и лежат в `docs/assets/`.
+Скриншоты лежат в `docs/assets/` и `docs/assets/mobile/`.
 
 ## Быстрый запуск (Windows, macOS, Linux)
 

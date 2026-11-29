@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="application-name" content="NothTune Mobile">
+<meta name="version" content="1.1.3">
+<meta name="author" content="qrenyx, Claude Code, DeepSeek">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://qrenyx.github.io/NothTune/mobile.html">
+<link rel="alternate" hreflang="en" href="https://qrenyx.github.io/NothTune/mobile.html">
+<link rel="alternate" hreflang="ru" href="https://qrenyx.github.io/NothTune/mobile-ru.html">
+<meta property="og:locale" content="en_US">
+<meta name="description" content="NothTune Mobile is a local music player for Android. Install it as a PWA or APK, import your own library and listen offline with playlists, lyrics and lock-screen controls — no account, no cloud, no telemetry.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NothTune Mobile — music in your pocket">
+<meta property="og:description" content="A local music player for Android. Your library, your device, your playlist.">
+<meta property="og:image" content="https://qrenyx.github.io/NothTune/assets/mobile/player.jpg">
+<meta property="og:image:alt" content="NothTune Mobile player with full-bleed album art and playback controls">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="github-repo" content="https://github.com/qrenyx/NothTune">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="preload" href="assets/fonts/DotMatrix-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
+<title>NothTune Mobile — local music player for Android</title>
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('nothtune-site-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+
+    /* Always start at the top on a fresh open; keep deep links working. */
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    function startAtTop() {
+      if (!location.hash) window.scrollTo(0, 0);
+    }
+    if (document.readyState === 'complete') startAtTop();
+    else window.addEventListener('load', startAtTop, { once: true });
+    window.addEventListener('pageshow', function (e) {
+      if (!location.hash && e.persisted) startAtTop();
+    });
+  })();
+</script>
+<style>
+  @font-face {
+    font-family: "DotMatrix";
+    src: url("assets/fonts/DotMatrix-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --wrap: 1200px;
+    --r: 18px;
+    --font-body: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-dot: "DotMatrix", "Handjet", "Space Mono", monospace;
+    --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --red: #d71921;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #000;
+    --bg-soft: #050505;
+    --panel: #0a0a0a;
+    --panel-2: #101010;
+    --text: #fff;
+    --muted: #9b9b95;
+    --muted-2: #686862;
+    --line: #202020;
+    --line-strong: #343434;
+    --dot: #232323;
+    --red-soft: rgba(215, 25, 33, .16);
+    --head-bg: rgba(0, 0, 0, .72);
+    --shadow: 0 30px 80px rgba(0, 0, 0, .7);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f2f2ef;
+    --bg-soft: #eaeae5;
+    --panel: #fff;
+    --panel-2: #f7f7f4;
+    --text: #000;
+    --muted: #5f5f59;
+    --muted-2: #8a8a83;
+    --line: #deded8;
+    --line-strong: #c4c4bd;
+    --dot: #d6d6d0;
+    --red-soft: rgba(215, 25, 33, .1);
+    --head-bg: rgba(242, 242, 239, .8);
+    --shadow: 0 30px 80px rgba(0, 0, 0, .16);
+  }
+  * { box-sizing: border-box; }
+  h1, h2, .brand-name, .marquee span, .big { font-synthesis: none; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    top: -30vw;
+    right: -20vw;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, var(--red-soft), transparent 62%);
+    pointer-events: none;
+  }
+  ::selection { background: var(--red); color: #fff; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(100% - 48px, var(--wrap)); margin-inline: auto; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .ic { width: 20px; height: 20px; display: block; flex: none; }
+  .skip {
+    position: fixed; left: 16px; top: -100px; z-index: 100;
+    padding: 12px 18px; border-radius: 10px; background: var(--text); color: var(--bg);
+    font: 700 12px var(--font-mono); text-transform: uppercase; text-decoration: none;
+    transition: top .2s ease;
+  }
+  .skip:focus { top: 16px; }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--head-bg);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .site-head.scrolled { border-bottom-color: var(--line); }
+  .head-in { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; flex: none;
+  }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .brand-name {
+    font-family: var(--font-dot); font-weight: 800; font-size: 24px;
+    letter-spacing: .07em; text-transform: uppercase; line-height: 1;
+  }
+  .ver {
+    font: 400 9px var(--font-mono); letter-spacing: .08em; color: var(--muted);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 7px;
+    line-height: 1; transform: translateY(-1px); white-space: nowrap;
+  }
+  .nav { display: flex; align-items: center; gap: 26px; margin-left: 10px; }
+  .nav a {
+    font: 400 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; position: relative; padding: 6px 0;
+    transition: color .2s ease;
+  }
+  .nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px;
+    background: var(--red); transition: right .25s ease;
+  }
+  .nav a:hover { color: var(--text); }
+  .nav a:hover::after { right: 0; }
+  .nav .nav-alt { color: var(--text); }
+  .nav .nav-alt::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: 2px; }
+  .head-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .icon-btn {
+    width: 38px; height: 38px; border: 1px solid transparent; border-radius: 50%;
+    background: none; display: inline-grid; place-items: center; color: var(--muted);
+    cursor: pointer; text-decoration: none; transition: .2s ease;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--line-strong); background: var(--panel); }
+  .lang-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 30px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+    color: var(--muted); text-decoration: none;
+    font: 700 10px var(--font-mono); letter-spacing: .08em; transition: .2s ease;
+  }
+  .lang-btn:hover { color: var(--text); border-color: var(--red); }
+  .menu-btn { display: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: clamp(58px, 8vw, 104px) 0 0; overflow: clip; }
+  .hero::before {
+    content: ""; position: absolute; z-index: 0; left: 50%; top: -18%;
+    width: min(1100px, 120vw); height: 680px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 35%, var(--red-soft), transparent 64%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; z-index: 0; left: 50%; bottom: -160px;
+    width: min(920px, 92vw); height: 360px; transform: translateX(-50%);
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
+    background-size: 16px 16px; opacity: .65;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent);
+    mask-image: linear-gradient(to top, #000, transparent);
+    pointer-events: none;
+  }
+  .hero-copy { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font: 400 10px var(--font-mono); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--muted); margin: 0;
+  }
+  .eyebrow::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none;
+  }
+  h1 {
+    font-family: var(--font-dot); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(60px, 10.4vw, 146px); line-height: .82; letter-spacing: .012em;
+    margin: 20px 0 26px;
+  }
+  h1 .red { color: var(--red); }
+  .lead {
+    max-width: 680px; margin: 0 auto; color: var(--muted);
+    font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65;
+  }
+  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 50px; padding: 0 24px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--text);
+    font: 400 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; transition: .22s ease;
+  }
+  .btn:hover { border-color: var(--text); background: var(--panel); transform: translateY(-2px); }
+  .btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .btn-primary:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn .ic { width: 17px; height: 17px; }
+  .meta-row {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px;
+    list-style: none; margin: 24px 0 0; padding: 0;
+    font: 400 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2);
+  }
+  .meta-row li { display: inline-flex; align-items: center; gap: 18px; }
+  .meta-row li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
+  .hero-shot { position: relative; z-index: 1; margin-top: clamp(38px, 5vw, 58px); }
+
+  /* ---------- phone mockups ---------- */
+  .phone-stage {
+    position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+    gap: clamp(10px, 2.2vw, 26px);
+  }
+  .phone-stage::before {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
+    width: min(760px, 82vw); height: 72%; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, var(--red-soft), transparent 68%);
+    filter: blur(18px); pointer-events: none;
+  }
+  .phone {
+    position: relative; flex: none; width: clamp(205px, 24vw, 300px); padding: 7px;
+    border: 1px solid var(--line-strong); border-radius: 34px;
+    background: linear-gradient(160deg, var(--line-strong), var(--panel) 42%, #000);
+    box-shadow: var(--shadow);
+  }
+  .phone::after {
+    content: ""; position: absolute; inset: 0; border-radius: 34px; pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 27px; }
+  .phone.main { width: clamp(230px, 27vw, 340px); z-index: 2; }
+  .phone.side { width: clamp(168px, 19vw, 240px); opacity: .78; }
+  .phone.left { transform: rotate(-6deg) translateY(26px); }
+  .phone.right { transform: rotate(6deg) translateY(26px); }
+  .phone-stage .float.tl { left: max(8px, calc(50% - 430px)); top: 20%; }
+  .phone-stage .float.br { right: max(8px, calc(50% - 430px)); bottom: 18%; }
+  .float {
+    position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px;
+    padding: 11px 15px; border: 1px solid var(--line-strong); border-radius: 13px;
+    background: color-mix(in srgb, var(--panel) 84%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+    font: 400 10px var(--font-mono); letter-spacing: .04em; color: var(--muted);
+  }
+  .float b { display: block; color: var(--text); font: 500 12px var(--font-body); letter-spacing: 0; }
+  .float .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 var(--red-soft); animation: pulse 2.2s infinite; flex: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--red-soft); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    position: relative; z-index: 2; margin-top: clamp(48px, 6vw, 76px);
+    overflow: hidden; border-block: 1px solid var(--line); background: var(--bg-soft);
+    padding: 13px 0;
+  }
+  .marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group { display: flex; align-items: center; gap: 26px; padding-right: 26px; }
+  .marquee span {
+    font: 500 16px/1 var(--font-dot); letter-spacing: .13em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .marquee i { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  .section { position: relative; z-index: 1; padding-top: clamp(78px, 10vw, 130px); }
+  .sec-head { max-width: 1000px; margin-bottom: clamp(30px, 4vw, 48px); }
+  .sec-head h2 {
+    font-family: var(--font-dot); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(38px, 4.8vw, 60px); line-height: .94; letter-spacing: .015em;
+    margin: 14px 0 16px;
+  }
+  .sec-head p { color: var(--muted); font-size: 16px; max-width: 620px; margin: 0; }
+  .sec-head .eyebrow { color: var(--muted-2); }
+
+  /* ---------- features ---------- */
+  .whatsnew {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin: 0 0 16px; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(90deg, var(--red-soft), transparent 55%), var(--panel);
+  }
+  .wn-tag {
+    flex: none; padding: 6px 9px; border-radius: 999px; background: var(--red); color: #fff;
+    font: 400 9px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  }
+  .whatsnew p { flex: 1; min-width: 240px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .whatsnew b { color: var(--text); font-weight: 500; }
+  .whatsnew .more {
+    color: var(--muted); text-decoration: none; white-space: nowrap;
+    font: 400 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; transition: .2s ease;
+  }
+  .whatsnew .more:hover { color: var(--text); border-color: var(--red); }
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .feature {
+    position: relative; overflow: hidden; padding: 26px 24px 28px;
+    border: 1px solid var(--line); border-radius: var(--r); background: var(--panel);
+    transition: transform .28s ease, border-color .28s ease, background .28s ease;
+  }
+  .feature::before {
+    content: ""; position: absolute; z-index: 0; right: -36px; top: -36px;
+    width: 130px; height: 130px; border-radius: 50%;
+    background: radial-gradient(circle, var(--red-soft), transparent 68%);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .feature:hover { transform: translateY(-4px); border-color: var(--red); background: var(--panel-2); }
+  .feature:hover::before { opacity: 1; }
+  .feature > * { position: relative; z-index: 1; }
+  .feature-icon {
+    position: relative; width: 44px; height: 44px; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); border-radius: 12px; color: var(--red);
+    margin-bottom: 24px;
+  }
+  .feature-icon::after {
+    content: ""; position: absolute; top: -4px; right: -4px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--red);
+  }
+  .feature h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 8px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+  /* ---------- screenshots ---------- */
+  .phone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 34px); align-items: start; }
+  .phone-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phone-card { margin: 0; min-width: 0; text-align: center; }
+  .phone-card .phone { width: 100%; max-width: 280px; margin-inline: auto; }
+  .phone-card figcaption { display: flex; gap: 10px; align-items: baseline; justify-content: center; margin-top: 15px; font-size: 13px; color: var(--muted); text-align: left; }
+  .phone-card figcaption .num { font: 400 10px var(--font-mono); color: var(--red); }
+  .phone-card figcaption b { color: var(--text); font-weight: 500; }
+  .phone-link { display: block; text-decoration: none; color: inherit; }
+  .phone-link .phone { transition: transform .28s ease, border-color .28s ease; }
+  .phone-link:hover .phone { transform: translateY(-4px); border-color: var(--red); }
+  .phone-link:hover .zoom, .phone-link:focus-visible .zoom { opacity: 1; transform: none; }
+  .wide-shot { margin: clamp(24px, 4vw, 40px) 0 0; }
+  .shot { margin: 0; min-width: 0; }
+  .shot-frame {
+    position: relative; overflow: hidden; border: 1px solid var(--line-strong);
+    border-radius: 18px; padding: 7px; background: var(--panel);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .22);
+  }
+  .shot-frame img { display: block; width: 100%; height: auto; border-radius: 12px; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .shot a { display: block; text-decoration: none; }
+  .shot a:hover .shot-frame img { transform: scale(1.012); }
+  .zoom {
+    position: absolute; right: 18px; top: 18px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 11px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: rgba(0, 0, 0, .62); color: #fff;
+    font: 400 9px var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+    backdrop-filter: blur(8px); opacity: 0; transform: translateY(-4px); transition: .25s ease;
+  }
+  .shot a:hover .zoom, .shot a:focus-visible .zoom { opacity: 1; transform: none; }
+  .shot figcaption { display: flex; gap: 10px; align-items: baseline; margin-top: 13px; font-size: 13px; color: var(--muted); }
+  .shot figcaption .num { font: 400 10px var(--font-mono); color: var(--red); }
+  .shot figcaption b { color: var(--text); font-weight: 500; }
+
+  /* ---------- install ---------- */
+  .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .install-card {
+    position: relative; overflow: hidden; padding: clamp(24px, 3.4vw, 38px);
+    border: 1px solid var(--line); border-radius: 22px; background: var(--panel);
+  }
+  .install-card::after {
+    content: ""; position: absolute; right: -70px; bottom: -70px; width: 190px; height: 190px;
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
+    background-size: 14px 14px; opacity: .7; pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle, #000, transparent 70%);
+    mask-image: radial-gradient(circle, #000, transparent 70%);
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 400 9px var(--font-mono); letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 9px;
+  }
+  .tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+  .install-card h3 {
+    font-family: var(--font-dot); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(30px, 3.6vw, 42px); line-height: 1; letter-spacing: .02em;
+    margin: 18px 0 12px;
+  }
+  .install-card > p { color: var(--muted); font-size: 14px; margin: 0; max-width: 430px; }
+  .steps { list-style: none; counter-reset: step; margin: 24px 0 20px; padding: 0; display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+  .steps li { position: relative; padding-left: 40px; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%;
+    border: 1px solid var(--line-strong); display: grid; place-items: center;
+    font: 400 10px var(--font-mono); color: var(--red);
+  }
+  .steps li > b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .steps a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); transition: border-color .2s ease; }
+  .steps a:hover { border-color: var(--red); }
+  .code {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 8px; padding: 9px 9px 9px 12px;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--bg-soft);
+    font: 400 11px var(--font-mono); color: var(--text); overflow: auto;
+  }
+  .code code { white-space: nowrap; }
+  .copy {
+    width: 27px; height: 27px; border: 1px solid var(--line-strong); border-radius: 6px;
+    background: var(--panel); color: var(--muted); display: grid; place-items: center;
+    cursor: pointer; flex: none; transition: .2s ease;
+  }
+  .copy:hover { color: var(--text); border-color: var(--text); }
+  .copy .ic { width: 13px; height: 13px; }
+  .copy.done { color: var(--red); border-color: var(--red); }
+  .note { color: var(--muted-2); font: 400 10px var(--font-mono); line-height: 1.7; margin: 0; position: relative; z-index: 1; }
+  .note code { color: var(--muted); }
+
+  /* ---------- privacy ---------- */
+  .privacy-card {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: .72fr 1.28fr;
+    gap: clamp(26px, 5vw, 64px); align-items: center;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--line); border-radius: 26px;
+    background: linear-gradient(135deg, var(--panel), var(--bg-soft));
+  }
+  .privacy-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+    background-size: 17px 17px; opacity: .5;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 65%);
+    mask-image: linear-gradient(90deg, #000, transparent 65%);
+  }
+  .big {
+    position: relative; z-index: 1; font-family: var(--font-dot); font-weight: 900;
+    font-size: clamp(92px, 12vw, 156px); line-height: .78; color: var(--red);
+    letter-spacing: -.01em;
+  }
+  .big small {
+    display: block; margin-top: 18px; color: var(--muted);
+    font: 400 10px var(--font-mono); letter-spacing: .18em; text-transform: uppercase;
+  }
+  .privacy-copy { position: relative; z-index: 1; }
+  .privacy-copy h2 {
+    font-family: var(--font-dot); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(30px, 4vw, 52px); line-height: .96; letter-spacing: .015em; margin: 14px 0 14px;
+  }
+  .privacy-copy p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0 0 18px; max-width: 560px; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .checklist li { display: inline-flex; align-items: center; gap: 7px; font: 400 10px var(--font-mono); letter-spacing: .04em; color: var(--text); }
+  .checklist li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
+
+  /* ---------- final ---------- */
+  .final {
+    position: relative; overflow: hidden; text-align: center;
+    border-top: 1px solid var(--line); margin-top: clamp(78px, 10vw, 130px);
+    padding: clamp(70px, 9vw, 116px) 0;
+  }
+  .final::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: min(780px, 90vw); height: 380px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, var(--red-soft), transparent 68%);
+    pointer-events: none;
+  }
+  .final h2 {
+    position: relative; z-index: 1; font-family: var(--font-dot); font-weight: 900;
+    text-transform: uppercase; font-size: clamp(44px, 7vw, 88px); line-height: .88;
+    letter-spacing: .015em; margin: 0 auto 18px; max-width: 900px;
+  }
+  .final p { position: relative; z-index: 1; color: var(--muted); margin: 0 auto 28px; max-width: 540px; font-size: 15px; }
+  .final .cta-row { position: relative; z-index: 1; margin-top: 0; }
+  .final .meta-row { position: relative; z-index: 1; }
+
+  /* ---------- footer ---------- */
+  .footer { position: relative; z-index: 1; border-top: 1px solid var(--line); background: var(--bg-soft); padding: 54px 0 26px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr .7fr .7fr .7fr; gap: 32px; }
+  .foot-brand { max-width: 320px; }
+  .foot-brand .brand { margin-bottom: 14px; }
+  .foot-brand p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+  .foot-brand .maker { margin-top: 14px; color: var(--muted-2); font: 400 10px var(--font-mono); letter-spacing: .04em; }
+  .foot-brand .maker a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); transition: color .2s ease, border-color .2s ease; }
+  .foot-brand .maker a:hover { color: var(--text); border-color: var(--red); }
+  .foot-col h4 { font: 400 9px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); margin: 5px 0 14px; }
+  .foot-col a { display: block; color: var(--muted); text-decoration: none; font-size: 13px; padding: 4px 0; transition: color .2s ease; }
+  .foot-col a:hover { color: var(--text); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    border-top: 1px solid var(--line); margin-top: 42px; padding-top: 20px;
+    font: 400 10px var(--font-mono); letter-spacing: .04em; color: var(--muted-2);
+  }
+  .foot-bottom .disclaimer { max-width: 560px; text-align: right; }
+
+  /* ---------- reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    width: min(96vw, 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0;
+    background: none; color: #fff; overflow: visible;
+  }
+  .lightbox:not([open]) { display: none; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, .88); backdrop-filter: blur(8px); }
+  .lightbox img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; border-radius: 12px; }
+  .lb-close {
+    position: absolute; right: -8px; top: -44px; width: 34px; height: 34px;
+    border: 1px solid #444; border-radius: 50%; background: #111; color: #fff;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .lb-close:hover { border-color: #fff; }
+  @media (max-width: 640px) {
+    .lb-close { top: 8px; right: 8px; background: rgba(0, 0, 0, .72); }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .install-grid { grid-template-columns: 1fr; }
+    .privacy-card { grid-template-columns: 1fr; gap: 30px; }
+    .big { font-size: clamp(86px, 20vw, 140px); }
+    .foot-grid { grid-template-columns: 1.4fr .7fr .7fr; }
+    .foot-col:last-child { grid-column: 2; }
+    .phone-stage .float { display: none; }
+    .phone.side { opacity: .6; }
+    .phone-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .nav {
+      position: absolute; left: 16px; right: 16px; top: calc(100% + 8px);
+      display: none; flex-direction: column; align-items: stretch; gap: 0;
+      padding: 8px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--panel); box-shadow: var(--shadow); margin: 0;
+    }
+    .nav.open { display: flex; }
+    .nav a { padding: 13px 12px; border-radius: 9px; }
+    .nav a:hover { background: var(--panel-2); }
+    .nav a::after { display: none; }
+    .menu-btn { display: inline-grid; }
+    .ver { display: none; }
+  }
+  @media (max-width: 760px) {
+    .phone-grid, .phone-grid.four { grid-template-columns: 1fr; max-width: 330px; margin-inline: auto; }
+    .phone-stage .phone.side { display: none; }
+    .phone.main { width: min(78vw, 340px); }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: min(100% - 32px, var(--wrap)); }
+    .head-in { min-height: 60px; gap: 12px; }
+    .brand img { width: 25px; height: 25px; }
+    .brand-name { font-size: 21px; }
+    .icon-btn { width: 35px; height: 35px; }
+    .hero { padding-top: 44px; }
+    h1 { font-size: clamp(46px, 15vw, 78px); line-height: .84; }
+    h1 .red { white-space: nowrap; }
+    .lead { font-size: 14px; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .meta-row { gap: 6px 12px; }
+    .meta-row li { gap: 12px; }
+    .features { grid-template-columns: 1fr; }
+    .feature { padding: 22px; }
+    .hero-frame { padding: 5px; border-radius: 16px; }
+    .hero-frame img { border-radius: 11px; }
+    .marquee span { font-size: 14px; }
+    .install-card { border-radius: 18px; }
+    .privacy-card { border-radius: 20px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
+    .foot-brand { grid-column: 1 / -1; max-width: none; }
+    .foot-col:last-child { grid-column: auto; }
+    .foot-bottom { flex-direction: column; align-items: flex-start; }
+    .foot-bottom .disclaimer { text-align: left; }
+    .phone { border-radius: 28px; padding: 5px; }
+    .phone img { border-radius: 23px; }
+  }
+  @media (max-width: 380px) {
+    .head-in { gap: 8px; }
+    .head-actions [data-repo] { display: none; }
+    .eyebrow { letter-spacing: .1em; gap: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7A11.3 11.3 0 0 0 .7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.3-2.9 0 0 .9-.3 3.1 1.1a10.8 10.8 0 0 1 5.6 0c2.1-1.5 3.1-1.1 3.1-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3 7h3.5c3 0 4.2 2 5.5 5s2.5 5 5.5 5H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M21 7h-3.5c-1.3 0-2.3.5-3.1 1.3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5.8" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 2"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 6h11M4 11h8M4 16h6"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M16 17V9l4-1v8"/><circle cx="14.5" cy="17.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 6h12M4 11h12M4 16h7"/><path fill="currentColor" d="M15 14v6l5-3-5-3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-artist" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3 12V4h8l10 10-7 7L3 12Z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-.9-.7-1.4-.7-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="NothTune Mobile — home">
+      <img src="assets/icon.png" width="28" height="28" alt="">
+      <span class="brand-name">NothTune</span>
+      <span class="ver">Mobile 1.1.3</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#ui">Interface</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+      <a class="nav-alt" href="index.html">Desktop</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener" aria-label="NothTune on GitHub" title="GitHub">
+        <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="ic" id="themeIcon" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="lang-btn" href="mobile-ru.html" hreflang="ru" aria-label="Russian version" title="Russian version">RU</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Android · PWA + APK · version 1.1.3</p>
+      <h1>Music.<br><span class="red">Anywhere.</span></h1>
+      <p class="lead">NothTune Mobile is the Android version of the local player. Import your own library, keep it on your device and listen offline — with playlists, lock-screen controls, lyrics and artist info.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app/" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>
+          Open web app
+        </a>
+        <a class="btn" href="downloads/NothTune-1.1.3-debug.apk" download>
+          <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+          Download APK
+        </a>
+      </div>
+      <ul class="meta-row">
+        <li>Android</li>
+        <li>PWA + APK</li>
+        <li>Offline</li>
+        <li>Free</li>
+        <li>MIT</li>
+      </ul>
+    </div>
+    <div class="wrap hero-shot">
+      <div class="phone-stage">
+        <div class="phone side left">
+          <img src="assets/mobile/library.jpg" width="720" height="1600" alt="NothTune Mobile music library with 356 tracks, sort chips and a red Shuffle all button" loading="lazy" decoding="async">
+        </div>
+        <div class="phone main">
+          <img src="assets/mobile/player.jpg" width="720" height="1600" alt="NothTune Mobile player with full-bleed album art, track title and playback controls" fetchpriority="high" decoding="async">
+        </div>
+        <div class="phone side right">
+          <img src="assets/mobile/playlists.jpg" width="720" height="1600" alt="NothTune Mobile playlists screen with a red New playlist button" loading="lazy" decoding="async">
+        </div>
+        <div class="float tl" aria-hidden="true">
+          <span class="pulse"></span>
+          <span><b>Offline library</b>stored on your device</span>
+        </div>
+        <div class="float br" aria-hidden="true">
+          <span><b>Background playback</b>lock screen &amp; notification controls</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Local library</span><i></i><span>Offline playback</span><i></i><span>Lock-screen controls</span><i></i><span>Lyrics</span><i></i><span>Artist info</span><i></i><span>PWA + APK</span><i></i><span>EN / RU / BY</span><i></i><span>Dark &amp; light themes</span><i></i><span>No subscription</span><i></i>
+      </div>
+      <div class="marquee-group">
+        <span>Local library</span><i></i><span>Offline playback</span><i></i><span>Lock-screen controls</span><i></i><span>Lyrics</span><i></i><span>Artist info</span><i></i><span>PWA + APK</span><i></i><span>EN / RU / BY</span><i></i><span>Dark &amp; light themes</span><i></i><span>No subscription</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <section class="section wrap" id="features">
+    <div class="sec-head reveal">
+      <p class="eyebrow">01 / Features</p>
+      <h2>Made for your pocket</h2>
+      <p>No account, subscription or cloud library. Just the music already on your phone.</p>
+    </div>
+    <div class="whatsnew reveal">
+      <span class="wn-tag">NEW · 1.1.3</span>
+      <p><b>PWA and Android APK</b>, background playback and an offline shell.</p>
+      <a class="more" href="app/" target="_blank" rel="noopener">Open the app</a>
+    </div>
+    <div class="features">
+      <article class="feature reveal" style="--i:0">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></div>
+        <h3>Local library</h3>
+        <p>Import a folder or individual audio files. Everything is stored in IndexedDB on your device.</p>
+      </article>
+      <article class="feature reveal" style="--i:1">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>Background playback</h3>
+        <p>Keep listening with the screen off. Media Session controls on the lock screen and in notifications.</p>
+      </article>
+      <article class="feature reveal" style="--i:2">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-lyrics"/></svg></div>
+        <h3>Lyrics</h3>
+        <p>LRCLIB search, .lrc files, tags or manual paste. Synced lines highlight and scroll with the track.</p>
+      </article>
+      <article class="feature reveal" style="--i:0">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-artist"/></svg></div>
+        <h3>Artist info</h3>
+        <p>Descriptions and photos from Wikipedia, Deezer and TheAudioDB. Replace the photo with your own.</p>
+      </article>
+      <article class="feature reveal" style="--i:1">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-queue"/></svg></div>
+        <h3>Playlists &amp; queue</h3>
+        <p>Create and rename playlists, play next, add to the end, smart shuffle, repeat and resume where you left off.</p>
+      </article>
+      <article class="feature reveal" style="--i:2">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></div>
+        <h3>Formats &amp; tags</h3>
+        <p>MP3, FLAC, M4A, AAC, OGG/Opus and WAV. Reads ID3, FLAC, MP4, Ogg and WAV tags, plus folder covers.</p>
+      </article>
+      <article class="feature reveal" style="--i:0">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>Three languages</h3>
+        <p>Russian, English and Belarusian. Switch languages in Settings; plural endings adapt automatically.</p>
+      </article>
+      <article class="feature reveal" style="--i:1">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div>
+        <h3>Themes &amp; accent</h3>
+        <p>Dark, light or system theme, with a custom accent color. The interface stays out of the way.</p>
+      </article>
+      <article class="feature reveal" style="--i:2">
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></div>
+        <h3>PWA + APK</h3>
+        <p>Install from Chrome as a PWA, or build the Android APK with Capacitor for a native app icon and media service.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="ui">
+    <div class="sec-head reveal">
+      <p class="eyebrow">02 / Interface</p>
+      <h2>No one knows you better than you.</h2>
+      <p>A dark, customizable interface built for one hand: library, player, queue, lyrics and artist pages.</p>
+    </div>
+    <div class="phone-grid four">
+      <figure class="phone-card reveal" style="--i:0">
+        <a class="phone-link" href="assets/mobile/library.jpg" data-zoom data-alt="NothTune Mobile library with 356 tracks, sort chips and Shuffle all">
+          <div class="phone">
+            <img src="assets/mobile/library.jpg" width="720" height="1600" alt="NothTune Mobile library with 356 tracks, sort chips and Shuffle all" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
+          </div>
+        </a>
+        <figcaption><span class="num">01</span><span><b>Library.</b> Tracks, sort chips and one-tap shuffle.</span></figcaption>
+      </figure>
+      <figure class="phone-card reveal" style="--i:1">
+        <a class="phone-link" href="assets/mobile/player.jpg" data-zoom data-alt="NothTune Mobile player: album art, track title, progress bar and playback controls">
+          <div class="phone">
+            <img src="assets/mobile/player.jpg" width="720" height="1600" alt="NothTune Mobile player: album art, track title, progress bar and playback controls" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
+          </div>
+        </a>
+        <figcaption><span class="num">02</span><span><b>Player.</b> Full-bleed artwork and controls within thumb reach.</span></figcaption>
+      </figure>
+      <figure class="phone-card reveal" style="--i:2">
+        <a class="phone-link" href="assets/mobile/playlists.jpg" data-zoom data-alt="NothTune Mobile playlists with a New playlist button and a saved playlist">
+          <div class="phone">
+            <img src="assets/mobile/playlists.jpg" width="720" height="1600" alt="NothTune Mobile playlists with a New playlist button and a saved playlist" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
+          </div>
+        </a>
+        <figcaption><span class="num">03</span><span><b>Playlists.</b> Your own mixes for any mood.</span></figcaption>
+      </figure>
+      <figure class="phone-card reveal" style="--i:3">
+        <a class="phone-link" href="assets/mobile/settings.jpg" data-zoom data-alt="NothTune Mobile settings: language, theme, accent color and playback toggles">
+          <div class="phone">
+            <img src="assets/mobile/settings.jpg" width="720" height="1600" alt="NothTune Mobile settings: language, theme, accent color and playback toggles" loading="lazy" decoding="async">
+            <span class="zoom">Zoom in</span>
+          </div>
+        </a>
+        <figcaption><span class="num">04</span><span><b>Settings.</b> Language, theme and accent color.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap" id="install">
+    <div class="sec-head reveal">
+      <p class="eyebrow">03 / Install</p>
+      <h2>Two ways to listen</h2>
+      <p>Install the PWA in seconds, or sideload the Android APK. Both run fully on your device.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-card reveal" style="--i:0">
+        <span class="tag">Recommended</span>
+        <h3>Install as PWA</h3>
+        <p>Open the web app in Chrome on Android or Safari on iPhone, then add it to your home screen. It works offline after the first load.</p>
+        <ol class="steps">
+          <li>
+            <b>Open the web app</b>
+            <p><a href="app/" target="_blank" rel="noopener">Open NothTune Mobile</a> in Chrome or Safari.</p>
+          </li>
+          <li>
+            <b>Add to home screen</b>
+            <p>Chrome: menu → <b>Install app</b>. Safari: Share → <b>Add to Home Screen</b>.</p>
+          </li>
+          <li>
+            <b>Import your music</b>
+            <p>Tap “Add music” and choose a folder or audio files. The library is stored on your device.</p>
+          </li>
+        </ol>
+        <p class="note">On iPhone, background playback and lock-screen controls depend on iOS and Safari.</p>
+      </div>
+      <div class="install-card reveal" style="--i:1">
+        <span class="tag">Android</span>
+        <h3>Sideload the APK</h3>
+        <p>A debug build of the Capacitor wrapper for Android 7.0 and newer. Use it for a native app icon and a foreground media service.</p>
+        <ol class="steps">
+          <li>
+            <b>Download the APK</b>
+            <p><a href="downloads/NothTune-1.1.3-debug.apk" download>NothTune-1.1.3-debug.apk</a> · 4.5 MB</p>
+          </li>
+          <li>
+            <b>Allow the install</b>
+            <p>Open the file and allow “Install unknown apps” for your browser or file manager.</p>
+          </li>
+          <li>
+            <b>Install and open</b>
+            <p>If Play Protect warns about an unknown developer, choose “Install anyway”.</p>
+          </li>
+        </ol>
+        <p class="note">The APK is unsigned. Only install builds you trust. To build it yourself: <code>npm run android:debug</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="privacy">
+    <div class="privacy-card reveal">
+      <div class="big">100%<small>local</small></div>
+      <div class="privacy-copy">
+        <p class="eyebrow">04 / Privacy</p>
+        <h2>Your library stays yours.</h2>
+        <p>Your music is stored in IndexedDB on your phone. NothTune Mobile has no account, no analytics and never sends track titles. Network requests happen only when you ask for lyrics or artist info: LRCLIB, Wikipedia, Deezer and TheAudioDB.</p>
+        <ul class="checklist">
+          <li>Music stays on your device</li>
+          <li>No account or telemetry</li>
+          <li>Network only by your choice</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Your music is waiting.</h2>
+      <p>Take your library with you — even offline.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="app/" target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>
+          Open web app
+        </a>
+        <a class="btn" href="downloads/NothTune-1.1.3-debug.apk" download>
+          <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+          Download APK
+        </a>
+      </div>
+      <ul class="meta-row">
+        <li>Version 1.1.3</li>
+        <li>Android · PWA + APK</li>
+        <li>MIT</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="NothTune Mobile — back to top">
+          <img src="assets/icon.png" width="28" height="28" alt="">
+          <span class="brand-name">NothTune</span>
+        </a>
+        <p>The Android version of NothTune. A local music player in the Nothing spirit — black screen, red dot and your music.</p>
+        <p class="maker">Developer: qrenyx, <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> and <a href="https://www.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a></p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#ui">Interface</a>
+        <a href="#install">Install</a>
+        <a href="#privacy">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h4>Project</h4>
+        <a data-repo href="https://github.com/qrenyx/NothTune" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html">Desktop version</a>
+        <a data-repo="/blob/main/README.md" href="https://github.com/qrenyx/NothTune/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a data-repo="/issues" href="https://github.com/qrenyx/NothTune/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+      <div class="foot-col">
+        <h4>Docs</h4>
+        <a data-repo="/blob/main/LICENSE" href="https://github.com/qrenyx/NothTune/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://lrclib.net" target="_blank" rel="noopener">LRCLIB</a>
+        <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>
+        <a href="https://www.deezer.com" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://www.theaudiodb.com" target="_blank" rel="noopener">TheAudioDB</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> NothTune Mobile · 1.1.3 · MIT</span>
+      <span class="disclaimer">Not affiliated with Nothing Technology Limited. Nothing is a trademark of its respective owner.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">
+    <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* ---------- links ---------- */
+    var PLACEHOLDER = 'https://github.com/qrenyx/NothTune';
+    function repoBase() {
+      var meta = document.querySelector('meta[name="github-repo"]');
+      if (meta && meta.content.trim()) return meta.content.trim().replace(/\/+$/, '');
+      var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+      if (m) {
+        var owner = m[1];
+        var first = location.pathname.split('/').filter(Boolean)[0];
+        var repo = first || (owner + '.github.io');
+        return 'https://github.com/' + owner + '/' + repo;
+      }
+      return PLACEHOLDER;
+    }
+    var base = repoBase();
+    document.querySelectorAll('[data-repo]').forEach(function (a) {
+      var suffix = a.getAttribute('data-repo') || '';
+      a.href = base + suffix;
+    });
+
+    /* ---------- theme ---------- */
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeBtn');
+    var themeIcon = document.getElementById('themeIcon');
+    function syncTheme() {
+      var dark = root.dataset.theme !== 'light';
+      themeIcon.innerHTML = '<use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/>';
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.title = dark ? 'Light theme' : 'Dark theme';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? '#000000' : '#f2f2ef';
+    }
+    syncTheme();
+    themeBtn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('nothtune-site-theme', root.dataset.theme); } catch (e) {}
+      syncTheme();
+    });
+
+    /* ---------- header ---------- */
+    var head = document.querySelector('.site-head');
+    function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ---------- mobile menu ---------- */
+    var menuBtn = document.getElementById('menuBtn');
+    var nav = document.getElementById('nav');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#' + (open ? 'i-close' : 'i-menu') + '"/></svg>';
+    }
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.site-head')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
+    });
+
+    /* ---------- copy ---------- */
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function () {
+          btn.classList.add('done');
+          btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
+          setTimeout(function () {
+            btn.classList.remove('done');
+            btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>';
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+    });
+
+    /* ---------- reveal ---------- */
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    /* ---------- lightbox ---------- */
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    document.querySelectorAll('[data-zoom]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (typeof lb.showModal !== 'function') return;
+        e.preventDefault();
+        lbImg.src = link.getAttribute('href');
+        lbImg.alt = link.getAttribute('data-alt') || '';
+        lb.showModal();
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) {
+      var r = lb.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) lb.close();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NothTune Mobile",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Android",
+  "softwareVersion": "1.1.3",
+  "description": "A local music player for Android in the Nothing style: OLED black interface, red accent, offline library, lyrics and artist info.",
+  "license": "https://opensource.org/license/mit/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://qrenyx.github.io/NothTune/assets/mobile/player.jpg"
+}
+</script>
+</body>
+</html>
